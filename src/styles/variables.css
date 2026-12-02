@@ -1,0 +1,70 @@
+:root {
+  /* COLOR THEME */
+  --bg-primary: #101216;
+  --bg-surface: #1c2027;
+  --border: #363d48;
+  --text-primary: #edf0f5;
+  --text-secondary: #9ca6b6;
+  --color-accent: #a8bcd8;
+
+  /* FONTS */
+
+  --font-heading: "McLaren", sans-serif;
+  --font-body: "Geist", sans-serif;
+  --font-mono: "Geist Mono", monospace;
+
+  /* SPACING */
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* FONT SIZE */
+
+  --text-xs: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.3vw, 1rem);
+  --text-md: clamp(1rem, 0.9rem + 0.4vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --text-2xl: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-3xl: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+
+  /* RADIUS  */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* DURATION FOR ANIMATION */
+  --duration-feedback: 120ms;
+  --duration-settle: 180ms;
+  --duration-theme: 300ms;
+  --duration-section-exit: 320ms;
+  --duration-dock-return: 400ms;
+  --duration-flash: 450ms;
+  --duration-section-enter: 450ms;
+  --duration-flip: 600ms;
+  --duration-float: 6s;
+
+  /* TIMING FOR ANIMATION */
+  --ease-enter: ease-out;
+  --ease-exit: ease-in;
+  --ease-move: ease-in-out;
+}
+
+/* #light-mode {
+  --bg-primary: #eef0f3;
+  --bg-surface: #fafbfc;
+  --border: #cbd1da;
+  --text-primary: #202631;
+  --text-secondary: #606b7b;
+  --color-accent: #536e94;
+} */

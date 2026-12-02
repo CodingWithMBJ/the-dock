@@ -1,0 +1,13 @@
+.wrapper {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+}
+
+.wrapper > main {
+  z-index: 1;
+}

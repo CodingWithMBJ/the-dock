@@ -1,0 +1,11 @@
+.ambient-environment {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(168, 188, 216, 0.25),
+    transparent 24%
+  );
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
