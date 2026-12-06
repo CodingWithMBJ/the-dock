@@ -6,8 +6,16 @@
   align-items: center;
   position: relative;
   isolation: isolate;
+  --ambient-x: 50%;
+  --ambient-y: 50%;
 }
 
 .wrapper > main {
   z-index: 1;
+}
+
+@media (max-width: 1024px), (pointer: coarse) {
+  .wrapper {
+    --ambient-y: 90%;
+  }
 }

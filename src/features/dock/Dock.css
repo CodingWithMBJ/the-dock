@@ -1,0 +1,159 @@
+.dock-surface {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: var(--space-md);
+  gap: var(--space-xs);
+  position: relative;
+  isolation: isolate;
+  transition:
+    background-color var(--duration-theme) var(--ease-move),
+    border-color var(--duration-theme) var(--ease-move),
+    box-shadow var(--duration-settle) var(--ease-move);
+}
+
+.dock-surface:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 24px 0 var(--color-glow);
+}
+
+.dock-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--color-accent);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.dock-surface.flash::after {
+  animation: dock-flash var(--duration-flash);
+}
+
+.dock-surface > nav {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.dock-surface button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: unset;
+  border: none;
+  cursor: pointer;
+  color: var(--color-accent);
+  width: 44px;
+  height: 44px;
+  transition:
+    background-color var(--duration-theme) var(--ease-move),
+    color var(--duration-theme) var(--ease-move);
+}
+
+.dock-surface button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-full);
+}
+
+.dock-position {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.dock-surface button.active {
+  background-color: var(--color-accent);
+  color: var(--bg-surface);
+  border-radius: var(--radius-full);
+}
+
+.dock-draggable {
+  transform: translate(0px, 0px);
+}
+
+.dock-floatable {
+  transform: translateY(0px);
+  animation: dock-float var(--duration-float) var(--ease-move) infinite;
+  transition: --float-amplitude var(--duration-settle) var(--ease-move);
+}
+
+@property --float-amplitude {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 2px;
+}
+
+.dock-draggable:hover .dock-floatable,
+.dock-draggable:focus-within .dock-floatable {
+  --float-amplitude: 0px;
+}
+
+@keyframes dock-float {
+  0% {
+    transform: translateY(0px);
+  }
+  25% {
+    transform: translateY(calc(var(--float-amplitude) * -1));
+  }
+  50% {
+    transform: translateY(0px);
+  }
+  75% {
+    transform: translateY(var(--float-amplitude));
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes dock-flash {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-floatable {
+    animation: none;
+  }
+
+  .dock-surface.flash::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 1024px), (pointer: coarse) {
+  .dock-position {
+    position: fixed;
+    top: auto;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + var(--space-lg));
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .dock-floatable {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .dock-surface {
+    padding: var(--space-xs);
+    gap: var(--space-2xs);
+  }
+
+  .dock-surface > nav {
+    gap: var(--space-2xs);
+  }
+}

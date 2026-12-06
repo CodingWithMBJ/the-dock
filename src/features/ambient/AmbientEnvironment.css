@@ -1,7 +1,7 @@
 .ambient-environment {
   background: radial-gradient(
-    ellipse at 50% 50%,
-    rgba(168, 188, 216, 0.25),
+    ellipse at var(--ambient-x) var(--ambient-y),
+    var(--color-glow),
     transparent 24%
   );
   position: absolute;

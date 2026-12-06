@@ -1,4 +1,7 @@
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
+  transition:
+    background-color var(--duration-theme) var(--ease-move),
+    color var(--duration-theme) var(--ease-move);
 }

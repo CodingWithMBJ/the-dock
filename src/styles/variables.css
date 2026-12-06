@@ -6,9 +6,9 @@
   --text-primary: #edf0f5;
   --text-secondary: #9ca6b6;
   --color-accent: #a8bcd8;
+  --color-glow: rgba(168, 188, 216, 0.25);
 
   /* FONTS */
-
   --font-heading: "McLaren", sans-serif;
   --font-body: "Geist", sans-serif;
   --font-mono: "Geist Mono", monospace;
@@ -60,11 +60,19 @@
   --ease-move: ease-in-out;
 }
 
-/* #light-mode {
+[data-theme="light"] {
   --bg-primary: #eef0f3;
   --bg-surface: #fafbfc;
   --border: #cbd1da;
   --text-primary: #202631;
   --text-secondary: #606b7b;
   --color-accent: #536e94;
-} */
+  --color-glow: rgba(83, 110, 148, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-theme: 0ms;
+    --duration-settle: 0ms;
+  }
+}
