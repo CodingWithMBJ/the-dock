@@ -1,0 +1,17 @@
+.section-transition-host.section-entering {
+  animation: section-emerge var(--duration-section-enter) var(--ease-enter)
+    120ms both;
+  transform-origin: bottom center;
+}
+
+@keyframes section-emerge {
+  from {
+    opacity: 0;
+    transform: translateY(45px) scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

@@ -7,9 +7,16 @@ import { useEffect, useRef } from "react";
 interface DockProps {
   onSectionSelect: (id: string) => void;
   activeSection: string | null;
+  position: "center" | "bottom";
+  onPositionComplete: () => void;
 }
 
-const Dock = ({ onSectionSelect, activeSection }: DockProps) => {
+const Dock = ({
+  onSectionSelect,
+  activeSection,
+  position,
+  onPositionComplete,
+}: DockProps) => {
   const { theme, toggleTheme } = useTheme();
 
   const isDragging = useRef<boolean>(false);
@@ -81,7 +88,20 @@ const Dock = ({ onSectionSelect, activeSection }: DockProps) => {
   };
 
   return (
-    <div className="dock-position">
+    <div
+      className={`dock-position ${position}`}
+      onTransitionEnd={(event) => {
+        if (event.target !== event.currentTarget) {
+          return;
+        }
+
+        if (event.propertyName !== "top") {
+          return;
+        }
+
+        onPositionComplete();
+      }}
+    >
       <div
         className="dock-draggable"
         ref={dockRef}

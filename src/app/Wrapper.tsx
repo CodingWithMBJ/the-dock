@@ -4,12 +4,15 @@ import SectionTransitionHost from "./SectionTransitionHost";
 import "./Wrapper.css";
 import { useLocation, useNavigate } from "react-router-dom";
 import { navigationItems } from "../features/dock/data/navigation";
+import { useEffect, useReducer } from "react";
 
-interface WrapperProps {
-  children: React.ReactNode;
-}
+import {
+  lifecycleReducer,
+  initialLifecycleState,
+} from "./lifecycle.reducer.ts";
+import AppRoutes from "./AppRoutes.tsx";
 
-const Wrapper = ({ children }: WrapperProps) => {
+const Wrapper = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const currentLocation = navigationItems.find(
@@ -17,6 +20,27 @@ const Wrapper = ({ children }: WrapperProps) => {
   );
 
   const selected = currentLocation?.id ?? null;
+
+  const [lifecycle, dispatch] = useReducer(
+    lifecycleReducer,
+    initialLifecycleState,
+  );
+
+  const renderedItem = navigationItems.find(
+    (item) => item.id === lifecycle.renderedSection,
+  );
+
+  const renderedPath = renderedItem?.path ?? "/";
+
+  useEffect(() => {
+    dispatch({ type: "SECTION_REQUESTED", section: selected });
+  }, [selected]);
+
+  const dockPosition =
+    lifecycle.phase === "idle" || lifecycle.phase === "dock-returning"
+      ? "center"
+      : "bottom";
+
   const handleSectionSelect = (id: string) => {
     const current = navigationItems.find((item) => item.id === id);
 
@@ -30,13 +54,40 @@ const Wrapper = ({ children }: WrapperProps) => {
       navigate(current.path);
     }
   };
+
+  const handlePositionComplete = () => {
+    if (lifecycle.phase === "dock-positioning") {
+      dispatch({ type: "DOCK_POSITIONED" });
+    }
+
+    if (lifecycle.phase === "dock-returning") {
+      dispatch({ type: "DOCK_RETURNED" });
+    }
+  };
+
+  useEffect(() => {
+    if (location.pathname !== "/" && currentLocation === undefined) {
+      navigate("/", { replace: true });
+    }
+  }, [location.pathname, currentLocation, navigate]);
+
   return (
     <div className="wrapper">
       <AmbientEnvironment />
       <main>
-        <SectionTransitionHost>{children}</SectionTransitionHost>
+        {lifecycle.renderedSection !== null && (
+          <SectionTransitionHost phase={lifecycle.phase}>
+            <AppRoutes path={renderedPath} />
+          </SectionTransitionHost>
+        )}
+        <p className="lifecycle-debug">{lifecycle.phase}</p>
       </main>
-      <Dock onSectionSelect={handleSectionSelect} activeSection={selected} />
+      <Dock
+        onSectionSelect={handleSectionSelect}
+        activeSection={selected}
+        position={dockPosition}
+        onPositionComplete={handlePositionComplete}
+      />
     </div>
   );
 };

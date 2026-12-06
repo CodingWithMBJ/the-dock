@@ -66,6 +66,11 @@
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 2;
+  transition: top var(--duration-dock-return) var(--ease-move);
+}
+
+.dock-position.bottom {
+  top: calc(100% - 39px - var(--space-lg));
 }
 
 .dock-surface button.active {
@@ -132,15 +137,20 @@
   .dock-surface.flash::after {
     animation: none;
   }
+  .dock-position {
+    transition: none;
+  }
 }
 
 @media (max-width: 1024px), (pointer: coarse) {
-  .dock-position {
+  .dock-position.center,
+  .dock-position.bottom {
     position: fixed;
     top: auto;
     bottom: calc(env(safe-area-inset-bottom, 0px) + var(--space-lg));
     left: 50%;
     transform: translateX(-50%);
+    transition: none;
   }
   .dock-floatable {
     animation: none;
