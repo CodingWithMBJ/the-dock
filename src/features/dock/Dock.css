@@ -83,6 +83,10 @@
   transform: translate(0px, 0px);
 }
 
+.dock-draggable.resetting {
+  transition: transform var(--duration-dock-return) var(--ease-move);
+}
+
 .dock-floatable {
   transform: translateY(0px);
   animation: dock-float var(--duration-float) var(--ease-move) infinite;
@@ -96,7 +100,8 @@
 }
 
 .dock-draggable:hover .dock-floatable,
-.dock-draggable:focus-within .dock-floatable {
+.dock-draggable:focus-within .dock-floatable,
+.dock-position.positioning .dock-floatable {
   --float-amplitude: 0px;
 }
 
@@ -137,7 +142,8 @@
   .dock-surface.flash::after {
     animation: none;
   }
-  .dock-position {
+  .dock-position,
+  .dock-draggable.resetting {
     transition: none;
   }
 }

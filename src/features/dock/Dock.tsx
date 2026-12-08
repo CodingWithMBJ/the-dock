@@ -2,13 +2,15 @@ import { Moon, Sun } from "lucide-react";
 import { navigationItems } from "./data/navigation";
 import "./Dock.css";
 import useTheme from "../theme/useTheme";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useCallback } from "react";
 
 interface DockProps {
   onSectionSelect: (id: string) => void;
   activeSection: string | null;
   position: "center" | "bottom";
   onPositionComplete: () => void;
+  canDrag: boolean;
+  isPositioning: boolean;
 }
 
 const Dock = ({
@@ -16,6 +18,8 @@ const Dock = ({
   activeSection,
   position,
   onPositionComplete,
+  canDrag,
+  isPositioning,
 }: DockProps) => {
   const { theme, toggleTheme } = useTheme();
 
@@ -44,42 +48,83 @@ const Dock = ({
   const dockRef = useRef<HTMLDivElement>(null);
   const activePointerId = useRef<number | null>(null);
 
+  const updateAmbientPosition = useCallback(() => {
+    const dock = dockRef.current;
+    if (!dock) return;
+
+    const wrapper = dock.closest(".wrapper");
+    if (!wrapper) return;
+
+    const dockRect = dock.getBoundingClientRect();
+    const wrapperRect = wrapper.getBoundingClientRect();
+
+    const centerX = dockRect.left + dockRect.width / 2 - wrapperRect.left;
+
+    const centerY = dockRect.top + dockRect.height / 2 - wrapperRect.top;
+
+    if (wrapper instanceof HTMLElement) {
+      wrapper.style.setProperty("--ambient-x", `${centerX}px`);
+      wrapper.style.setProperty("--ambient-y", `${centerY}px`);
+    }
+  }, []);
+
+  const resetDrag = useCallback(() => {
+    if (dockRef.current) {
+      if (
+        activePointerId.current !== null &&
+        dockRef.current.hasPointerCapture(activePointerId.current)
+      ) {
+        dockRef.current.releasePointerCapture(activePointerId.current);
+      }
+      activePointerId.current = null;
+      dockRef.current.style.removeProperty("transform");
+      isDragging.current = false;
+      dragStart.current.x = 0;
+      dragStart.current.y = 0;
+      dragOffset.current.x = 0;
+      dragOffset.current.y = 0;
+      currentOffset.current.x = 0;
+      currentOffset.current.y = 0;
+    }
+  }, []);
+
   useEffect(() => {
     const mediaQuery = window.matchMedia(
       "(max-width: 1024px), (pointer: coarse)",
     );
 
-    const handleLayoutChange = () => {
-      if (dockRef.current) {
-        if (
-          activePointerId.current !== null &&
-          dockRef.current.hasPointerCapture(activePointerId.current)
-        ) {
-          dockRef.current.releasePointerCapture(activePointerId.current);
-        }
-        activePointerId.current = null;
-        dockRef.current.style.removeProperty("transform");
-        isDragging.current = false;
-        dragStart.current.x = 0;
-        dragStart.current.y = 0;
-        dragOffset.current.x = 0;
-        dragOffset.current.y = 0;
-        currentOffset.current.x = 0;
-        currentOffset.current.y = 0;
-        const wrapper = dockRef.current.closest(".wrapper");
-        if (wrapper instanceof HTMLElement) {
-          wrapper.style.removeProperty("--ambient-x");
-          wrapper.style.removeProperty("--ambient-y");
-        }
-      }
-    };
-
-    mediaQuery.addEventListener("change", handleLayoutChange);
+    mediaQuery.addEventListener("change", resetDrag);
 
     return () => {
-      mediaQuery.removeEventListener("change", handleLayoutChange);
+      mediaQuery.removeEventListener("change", resetDrag);
     };
-  }, []);
+  }, [resetDrag]);
+
+  useEffect(() => {
+    if (!canDrag) {
+      resetDrag();
+    }
+  }, [canDrag, resetDrag]);
+
+  useEffect(() => {
+    if (!isPositioning) {
+      updateAmbientPosition();
+      return;
+    }
+
+    let frameId: number;
+
+    const trackPosition = () => {
+      updateAmbientPosition();
+
+      frameId = requestAnimationFrame(trackPosition);
+    };
+
+    frameId = requestAnimationFrame(trackPosition);
+    return () => {
+      cancelAnimationFrame(frameId);
+    };
+  }, [isPositioning, updateAmbientPosition]);
 
   const triggerFlash = (element: HTMLDivElement) => {
     element.classList.remove("flash");
@@ -89,7 +134,7 @@ const Dock = ({
 
   return (
     <div
-      className={`dock-position ${position}`}
+      className={`dock-position ${position} ${isPositioning ? "positioning" : ""}`}
       onTransitionEnd={(event) => {
         if (event.target !== event.currentTarget) {
           return;
@@ -103,7 +148,7 @@ const Dock = ({
       }}
     >
       <div
-        className="dock-draggable"
+        className={`dock-draggable ${!canDrag ? "resetting" : ""}`}
         ref={dockRef}
         onPointerDown={(event) => {
           if (
@@ -119,6 +164,10 @@ const Dock = ({
             return;
           }
           if ((event.target as Element).closest("button")) {
+            return;
+          }
+
+          if (!canDrag) {
             return;
           }
           isDragging.current = true;
@@ -169,17 +218,7 @@ const Dock = ({
           currentOffset.current.x = clampedX;
           currentOffset.current.y = clampedY;
 
-          const wrapper = event.currentTarget.closest(".wrapper");
-          if (wrapper instanceof HTMLElement) {
-            wrapper.style.setProperty(
-              "--ambient-x",
-              `calc(50% + ${clampedX}px)`,
-            );
-            wrapper.style.setProperty(
-              "--ambient-y",
-              `calc(50% + ${clampedY}px)`,
-            );
-          }
+          updateAmbientPosition();
         }}
         onPointerUp={(event) => {
           if (

@@ -1,7 +1,14 @@
+.section-transition-host {
+  transform-origin: bottom center;
+}
+
 .section-transition-host.section-entering {
   animation: section-emerge var(--duration-section-enter) var(--ease-enter)
     120ms both;
-  transform-origin: bottom center;
+}
+
+.section-transition-host.section-exiting {
+  animation: section-collapse var(--duration-section-exit) var(--ease-exit) both;
 }
 
 @keyframes section-emerge {
@@ -13,5 +20,24 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes section-collapse {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(45px) scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-transition-host.section-entering,
+  .section-transition-host.section-exiting {
+    animation: none;
   }
 }
