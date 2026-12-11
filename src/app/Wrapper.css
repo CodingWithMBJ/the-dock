@@ -8,6 +8,7 @@
   isolation: isolate;
   --ambient-x: 50%;
   --ambient-y: 50%;
+  overflow: clip;
 }
 
 .wrapper > main {

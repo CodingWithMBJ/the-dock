@@ -1,0 +1,28 @@
+.technology-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--color-accent);
+  padding: var(--space-md);
+  gap: var(--space-md);
+  transition:
+    outline var(--duration-feedback) var(--ease-move),
+    color var(--duration-feedback) var(--ease-move),
+    border-color var(--duration-feedback) var(--ease-move),
+    background-color var(--duration-feedback) var(--ease-move);
+}
+
+.technology-card:hover {
+  border: 1px solid var(--text-primary);
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  cursor: pointer;
+}
+.technology-card:focus-visible {
+  outline: solid var(--text-primary);
+  outline-offset: 3px;
+}

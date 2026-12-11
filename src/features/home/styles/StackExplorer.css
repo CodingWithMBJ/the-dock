@@ -1,0 +1,60 @@
+.stack-explorer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--space-xl);
+}
+
+.backend-stack,
+.frontend-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: var(--space-lg);
+  border-radius: var(--radius-xl);
+}
+
+:is(.backend-stack, .frontend-stack) h2 {
+  text-align: center;
+}
+
+.technology-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.stack-explorer[data-phase="stack-entering"]
+  :is(.backend-stack, .frontend-stack) {
+  animation: stack-emerge var(--duration-section-enter) var(--ease-enter) both;
+}
+.stack-explorer[data-phase="stack-exiting"]
+  :is(.backend-stack, .frontend-stack) {
+  animation: stack-collapse var(--duration-section-exit) var(--ease-exit) both;
+}
+
+@keyframes stack-emerge {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes stack-collapse {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

@@ -1,0 +1,47 @@
+.home-workspace {
+  display: flex;
+  width: min(90vw, 1100px);
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--space-lg);
+  position: relative;
+}
+
+.home-workspace > .stack-explorer {
+  position: absolute;
+  width: calc(70% - var(--space-lg));
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.home-workspace > .intro-card {
+  justify-content: flex-start;
+  transition:
+    width var(--duration-dock-return) var(--ease-move),
+    margin-left var(--duration-dock-return) var(--ease-move);
+  min-width: 0;
+  margin-left: 0%;
+}
+
+.home-workspace[data-stack="neutral"] > .intro-card {
+  width: 100%;
+}
+.home-workspace[data-stack="frontend"] > .intro-card {
+  width: 30%;
+  margin-left: 0%;
+}
+.home-workspace[data-stack="backend"] > .intro-card {
+  width: 30%;
+  margin-left: 70%;
+}
+
+.home-workspace[data-stack="neutral"] > .stack-explorer {
+  display: none;
+}
+
+.home-workspace[data-stack="frontend"] > .stack-explorer {
+  right: 0;
+}
+.home-workspace[data-stack="backend"] > .stack-explorer {
+  left: 0;
+}
