@@ -2,6 +2,7 @@ import { useCallback, useEffect, useReducer, useState } from "react";
 
 import IntroCard from "./components/IntroCard";
 import StackExplorer from "./components/StackExplorer";
+import StackModal from "./components/StackModal";
 
 import type { StackSelection } from "./types/stack.types";
 import type { Technology } from "./types/technology.types";
@@ -11,10 +12,12 @@ import {
   stackLifecycleReducer,
 } from "./state/stackLifecycleReducer";
 
-import "./styles/Home.css";
 import useMediaQuery from "../../shared/hooks/useMediaQuery";
 
-const Home = () => {
+import "./styles/Home.css";
+
+// Desktop experience.
+const DesktopHome = () => {
   const [lifecycle, dispatch] = useReducer(
     stackLifecycleReducer,
     initialStackLifecycleState,
@@ -25,9 +28,6 @@ const Home = () => {
   const [selectedTechnology, setSelectedTechnology] =
     useState<Technology | null>(null);
 
-  const isCompact = useMediaQuery("(max-width: 1024px), (pointer: coarse)");
-
-  // Intentional stack selection.
   const handleStackSelect = (selectedStack: StackSelection) => {
     setIsLocked(selectedStack !== "neutral");
 
@@ -44,14 +44,12 @@ const Home = () => {
     });
   };
 
-  // Lock the currently revealed stack.
   const handleStackLock = () => {
     if (lifecycle.phase !== "stack-active") return;
 
     setIsLocked(true);
   };
 
-  // Technology selection.
   const handleTechnologySelect = (technology: Technology) => {
     if (lifecycle.phase !== "stack-active") return;
 
@@ -59,35 +57,31 @@ const Home = () => {
     setIsLocked(true);
   };
 
-  // IntroCard positioning completion.
   const handlePositionComplete = useCallback(() => {
     dispatch({
       type: "INTRO_POSITIONED",
     });
-  }, [dispatch]);
+  }, []);
 
-  // Stack emergence completion.
   const handleStackEnterComplete = useCallback(() => {
     dispatch({
       type: "STACK_ENTERED",
     });
-  }, [dispatch]);
+  }, []);
 
-  // Stack collapse completion.
   const handleStackExitComplete = useCallback(() => {
     dispatch({
       type: "STACK_EXITED",
     });
-  }, [dispatch]);
+  }, []);
 
-  // Full-viewport automatic pointer exploration.
+  // Full-viewport pointer exploration.
   useEffect(() => {
-    if (isCompact || isLocked) return;
+    if (isLocked) return;
 
     const handlePointerMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
 
-      // Protect interactive controls.
       if (
         event.target instanceof Element &&
         event.target.closest("button, a, .dock-surface")
@@ -101,10 +95,8 @@ const Home = () => {
 
       const pointerX = event.clientX;
 
-      // Main occupies 94% of the viewport.
       const contentWidth = viewportWidth * 0.94;
 
-      // Match the neutral IntroCard sizing in Home.css.
       const neutralCardWidth = Math.min(contentWidth * 0.85, 800);
 
       const sideSpace = (viewportWidth - neutralCardWidth) / 2;
@@ -112,6 +104,7 @@ const Home = () => {
       const activationWidth = Math.max(0, sideSpace - 24);
 
       const leftBoundary = activationWidth;
+
       const rightBoundary = viewportWidth - activationWidth;
 
       let currentZone: StackSelection = "neutral";
@@ -139,11 +132,12 @@ const Home = () => {
     return () => {
       window.removeEventListener("pointermove", handlePointerMove);
     };
-  }, [isCompact, isLocked, lifecycle.requestedStack]);
+  }, [isLocked, lifecycle.requestedStack]);
 
   return (
     <section
       className="home-workspace"
+      data-layout="desktop"
       data-stack={lifecycle.activeStack}
       data-phase={lifecycle.phase}
       data-locked={isLocked}
@@ -167,6 +161,56 @@ const Home = () => {
       />
     </section>
   );
+};
+
+// Mobile and tablet experience.
+const CompactHome = () => {
+  const [modalStack, setModalStack] = useState<StackSelection>("neutral");
+
+  const [selectedTechnology, setSelectedTechnology] =
+    useState<Technology | null>(null);
+
+  const handleStackSelect = (selectedStack: StackSelection) => {
+    setSelectedTechnology(null);
+    setModalStack(selectedStack);
+  };
+
+  const handleModalClose = useCallback(() => {
+    setModalStack("neutral");
+    setSelectedTechnology(null);
+  }, []);
+
+  return (
+    <section
+      className="home-workspace"
+      data-layout="compact"
+      data-stack="neutral"
+      data-phase="neutral"
+    >
+      <IntroCard
+        onStackSelect={handleStackSelect}
+        activeStack="neutral"
+        phase="neutral"
+        isCompact
+      />
+
+      {modalStack !== "neutral" && (
+        <StackModal
+          activeStack={modalStack}
+          selectedTechnology={selectedTechnology}
+          onTechnologySelect={setSelectedTechnology}
+          onClose={handleModalClose}
+        />
+      )}
+    </section>
+  );
+};
+
+// Select the appropriate experience.
+const Home = () => {
+  const isCompact = useMediaQuery("(max-width: 1024px), (pointer: coarse)");
+
+  return isCompact ? <CompactHome /> : <DesktopHome />;
 };
 
 export default Home;

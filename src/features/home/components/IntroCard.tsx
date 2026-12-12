@@ -9,6 +9,7 @@ import {
 
 import { FaLinkedin } from "react-icons/fa";
 import { SiGithub } from "react-icons/si";
+
 import { useLayoutEffect, useRef } from "react";
 
 import "../styles/IntroCard.css";
@@ -17,9 +18,10 @@ import type { StackPhase, StackSelection } from "../types/stack.types";
 
 interface IntroCardProps {
   onStackSelect: (selection: StackSelection) => void;
-  onPositionComplete: () => void;
+  onPositionComplete?: () => void;
   activeStack: StackSelection;
   phase: StackPhase;
+  isCompact?: boolean;
 }
 
 const introContent = {
@@ -52,6 +54,7 @@ const IntroCard = ({
   onPositionComplete,
   activeStack,
   phase,
+  isCompact = false,
 }: IntroCardProps) => {
   const articleRef = useRef<HTMLElement>(null);
 
@@ -62,7 +65,9 @@ const IntroCard = ({
   const ContentIcon = content.icon;
 
   useLayoutEffect(() => {
-    if (phase !== "intro-positioning") return;
+    if (isCompact || phase !== "intro-positioning" || !onPositionComplete) {
+      return;
+    }
 
     const element = articleRef.current;
 
@@ -99,10 +104,15 @@ const IntroCard = ({
     return () => {
       cancelled = true;
     };
-  }, [activeStack, phase, onPositionComplete]);
+  }, [activeStack, phase, onPositionComplete, isCompact]);
 
   return (
-    <article className="intro-card" ref={articleRef} data-mode={activeStack}>
+    <article
+      className="intro-card"
+      ref={articleRef}
+      data-mode={activeStack}
+      data-compact={isCompact}
+    >
       <header>
         <p className="intro-brand">CodingWithMBJ</p>
 
@@ -161,24 +171,28 @@ const IntroCard = ({
         <button
           type="button"
           onClick={() => onStackSelect("backend")}
-          aria-pressed={activeStack === "backend"}
+          aria-pressed={isCompact ? undefined : activeStack === "backend"}
+          aria-haspopup={isCompact ? "dialog" : undefined}
         >
           <ChevronLeft className="icon" aria-hidden="true" />
           Backend
         </button>
 
-        <button
-          type="button"
-          onClick={() => onStackSelect("neutral")}
-          aria-label="Reset stack exploration"
-        >
-          <RotateCcw className="icon" aria-hidden="true" />
-        </button>
+        {!isCompact && (
+          <button
+            type="button"
+            onClick={() => onStackSelect("neutral")}
+            aria-label="Reset stack exploration"
+          >
+            <RotateCcw className="icon" aria-hidden="true" />
+          </button>
+        )}
 
         <button
           type="button"
           onClick={() => onStackSelect("frontend")}
-          aria-pressed={activeStack === "frontend"}
+          aria-pressed={isCompact ? undefined : activeStack === "frontend"}
+          aria-haspopup={isCompact ? "dialog" : undefined}
         >
           Frontend
           <ChevronRight className="icon" aria-hidden="true" />
