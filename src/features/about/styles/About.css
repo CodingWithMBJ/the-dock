@@ -1,0 +1,476 @@
+.about-workspace {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(0, 3fr);
+
+  gap: var(--space-lg);
+
+  width: min(100%, 1200px);
+  max-height: calc(100dvh - 160px);
+
+  margin-inline: auto;
+  padding: var(--space-xs);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Professional profile */
+
+.professional-profile {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: var(--space-xl);
+  padding: var(--space-xl);
+
+  background-color: var(--bg-surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+}
+
+.profile-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: var(--space-md);
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 88px;
+  height: 88px;
+
+  background-color: var(--bg-primary);
+  color: var(--color-accent);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+}
+
+.profile-identity-text {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-xs);
+}
+
+.profile-eyebrow {
+  color: var(--text-secondary);
+
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.profile-identity h1 {
+  color: var(--text-primary);
+
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  overflow-wrap: anywhere;
+}
+
+.profile-role {
+  color: var(--color-accent);
+  font-size: var(--text-md);
+}
+
+/* Biography */
+
+.profile-biography {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-sm);
+
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--border);
+}
+
+.profile-biography h2 {
+  font-size: var(--text-lg);
+}
+
+.profile-biography p {
+  color: var(--text-secondary);
+
+  font-size: var(--text-sm);
+  line-height: 1.8;
+}
+
+/* Professional links */
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: var(--space-sm);
+
+  margin-top: auto;
+}
+
+.profile-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+
+  min-height: 44px;
+
+  background-color: var(--bg-primary);
+  color: var(--color-accent);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+
+  text-decoration: none;
+  font-size: var(--text-xs);
+
+  transition:
+    color var(--duration-feedback) var(--ease-move),
+    border-color var(--duration-feedback) var(--ease-move);
+}
+
+.profile-links a:hover {
+  color: var(--text-primary);
+  border-color: var(--color-accent);
+}
+
+/* Profile content workspace */
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: var(--space-md);
+  padding: var(--space-lg);
+
+  background-color: var(--bg-surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+}
+
+/* Profile category controls */
+
+.profile-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+
+  background-color: var(--bg-primary);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.profile-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+
+  min-width: 0;
+  min-height: 44px;
+
+  background-color: transparent;
+  color: var(--text-secondary);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+
+  font-size: var(--text-sm);
+
+  cursor: pointer;
+
+  transition:
+    color var(--duration-feedback) var(--ease-move),
+    border-color var(--duration-feedback) var(--ease-move),
+    background-color var(--duration-feedback) var(--ease-move);
+}
+
+.profile-tab svg {
+  flex-shrink: 0;
+}
+
+.profile-tab:hover {
+  color: var(--text-primary);
+}
+
+.profile-tab[aria-pressed="true"] {
+  background-color: var(--bg-surface);
+  color: var(--color-accent);
+
+  border-color: var(--border);
+}
+
+/* Selected profile details */
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+
+  min-width: 0;
+
+  background-color: var(--bg-primary);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  animation: profile-details-enter var(--duration-settle) var(--ease-enter) both;
+}
+
+.profile-details-header {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-md);
+}
+
+.profile-section-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 56px;
+  height: 56px;
+
+  background-color: var(--bg-surface);
+  color: var(--color-accent);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.profile-details-header > div:last-child {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: var(--space-xs);
+}
+
+.profile-details h2 {
+  color: var(--text-primary);
+  font-size: var(--text-xl);
+
+  overflow-wrap: anywhere;
+}
+
+.profile-description {
+  color: var(--text-secondary);
+
+  font-size: var(--text-sm);
+  line-height: 1.8;
+}
+
+/* Professional highlights */
+
+.profile-highlights,
+.profile-skills {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-md);
+}
+
+.profile-highlights h3,
+.profile-skills h3 {
+  font-size: var(--text-md);
+}
+
+.profile-highlights ul {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-sm);
+
+  list-style: none;
+}
+
+.profile-highlights li {
+  display: flex;
+  align-items: flex-start;
+
+  gap: var(--space-sm);
+
+  color: var(--text-secondary);
+
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.profile-highlights li svg {
+  flex-shrink: 0;
+
+  color: var(--color-accent);
+
+  margin-top: 3px;
+}
+
+/* Skills */
+
+.profile-skills {
+  padding-top: var(--space-md);
+
+  border-top: 1px solid var(--border);
+}
+
+.profile-skills ul {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: var(--space-xs);
+
+  list-style: none;
+}
+
+.profile-skills li {
+  padding: var(--space-xs) var(--space-sm);
+
+  background-color: var(--bg-surface);
+  color: var(--color-accent);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+
+  font-size: var(--text-xs);
+}
+
+/* Keyboard accessibility */
+
+.profile-tab:focus-visible,
+.profile-links a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Internal content animation */
+
+@keyframes profile-details-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet and compact layout */
+
+@media (max-width: 1024px), (pointer: coarse) {
+  .about-workspace {
+    grid-template-columns: minmax(0, 1fr);
+
+    width: min(100%, 760px);
+    max-height: calc(100dvh - 150px);
+
+    gap: var(--space-md);
+  }
+
+  .professional-profile {
+    padding: var(--space-lg);
+    gap: var(--space-lg);
+  }
+
+  .profile-identity {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .profile-avatar {
+    width: 64px;
+    height: 64px;
+
+    flex-shrink: 0;
+
+    font-size: var(--text-xl);
+  }
+
+  .profile-identity h1 {
+    font-size: var(--text-xl);
+  }
+
+  .about-content {
+    padding: var(--space-md);
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+  .professional-profile,
+  .profile-details {
+    padding: var(--space-md);
+  }
+
+  .profile-tabs {
+    gap: var(--space-2xs);
+  }
+
+  .profile-tab {
+    flex-direction: column;
+
+    padding: var(--space-xs);
+
+    font-size: var(--text-xs);
+  }
+
+  .profile-details-header {
+    gap: var(--space-sm);
+  }
+
+  .profile-details h2 {
+    font-size: var(--text-lg);
+  }
+
+  .profile-section-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .profile-links {
+    justify-content: center;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-details {
+    animation: none;
+  }
+
+  .profile-tab,
+  .profile-links a {
+    transition: none;
+  }
+}
