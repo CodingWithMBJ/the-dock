@@ -1,5 +1,7 @@
 .section-transition-host {
   transform-origin: bottom center;
+  width: 100%;
+  min-width: 0;
 }
 
 .section-transition-host.section-entering {

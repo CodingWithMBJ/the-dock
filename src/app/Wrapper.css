@@ -13,6 +13,8 @@
 
 .wrapper > main {
   z-index: 1;
+  width: 94dvw;
+  min-width: 0;
 }
 
 @media (max-width: 1024px), (pointer: coarse) {

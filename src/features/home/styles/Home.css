@@ -1,47 +1,90 @@
 .home-workspace {
+  --intro-neutral-width: min(85%, 800px);
+  --intro-active-width: min(30%, 440px);
+  --stack-width: min(calc(70% - var(--space-lg)), 1000px);
+
+  --active-content-width: calc(
+    var(--intro-active-width) + var(--stack-width) + var(--space-lg)
+  );
+
+  --active-content-offset: calc((100% - var(--active-content-width)) / 2);
+
   display: flex;
-  width: min(90vw, 1100px);
+  width: 100%;
   justify-content: flex-start;
   align-items: center;
   gap: var(--space-lg);
   position: relative;
 }
 
+/* IntroCard */
+
+.home-workspace > .intro-card {
+  justify-content: flex-start;
+  min-width: 0;
+  flex-shrink: 0;
+
+  transition:
+    width var(--duration-dock-return) var(--ease-move),
+    margin-left var(--duration-dock-return) var(--ease-move);
+}
+
+/* Neutral state */
+
+.home-workspace[data-stack="neutral"] > .intro-card {
+  width: var(--intro-neutral-width);
+
+  margin-left: calc((100% - var(--intro-neutral-width)) / 2);
+}
+
+/* Frontend active */
+
+.home-workspace[data-stack="frontend"] > .intro-card {
+  width: var(--intro-active-width);
+  margin-left: var(--active-content-offset);
+}
+
+/* Backend active */
+
+.home-workspace[data-stack="backend"] > .intro-card {
+  width: var(--intro-active-width);
+
+  margin-left: calc(
+    var(--active-content-offset) + var(--stack-width) + var(--space-lg)
+  );
+}
+
+/* Stack explorer positioning */
+
 .home-workspace > .stack-explorer {
   position: absolute;
-  width: calc(70% - var(--space-lg));
+  width: var(--stack-width);
   top: 50%;
   transform: translateY(-50%);
 }
 
-.home-workspace > .intro-card {
-  justify-content: flex-start;
-  transition:
-    width var(--duration-dock-return) var(--ease-move),
-    margin-left var(--duration-dock-return) var(--ease-move);
-  min-width: 0;
-  margin-left: 0%;
-}
-
-.home-workspace[data-stack="neutral"] > .intro-card {
-  width: 100%;
-}
-.home-workspace[data-stack="frontend"] > .intro-card {
-  width: 30%;
-  margin-left: 0%;
-}
-.home-workspace[data-stack="backend"] > .intro-card {
-  width: 30%;
-  margin-left: 70%;
-}
+/* Neutral stack */
 
 .home-workspace[data-stack="neutral"] > .stack-explorer {
   display: none;
 }
 
+/* Frontend stack */
+
 .home-workspace[data-stack="frontend"] > .stack-explorer {
-  right: 0;
+  right: var(--active-content-offset);
 }
+
+/* Backend stack */
+
 .home-workspace[data-stack="backend"] > .stack-explorer {
-  left: 0;
+  left: var(--active-content-offset);
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-workspace > .intro-card {
+    transition: none;
+  }
 }

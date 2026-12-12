@@ -1,11 +1,16 @@
+import { useEffect, type AnimationEvent } from "react";
+
 import {
   backendTechnologies,
   frontendTechnologies,
 } from "../data/technologies";
+
 import TechnologyCard from "./TechnologyCard";
-import "../styles/StackExplorer.css";
+
 import type { StackSelection, StackPhase } from "../types/stack.types";
-import type { AnimationEvent } from "react";
+
+import "../styles/StackExplorer.css";
+import useMediaQuery from "../../../shared/hooks/useMediaQuery";
 
 interface StackExplorerProps {
   activeStack: StackSelection;
@@ -20,15 +25,30 @@ const StackExplorer = ({
   onExitComplete,
   phase,
 }: StackExplorerProps) => {
-  const handleAnimationEnd = (event: AnimationEvent<HTMLElement>) => {
-    if (event.target !== event.currentTarget) {
-      return;
-    }
-    if (event.animationName === "stack-emerge") {
+  const prefersReducedMotion = useMediaQuery(
+    "(prefers-reduced-motion: reduce)",
+  );
+
+  useEffect(() => {
+    if (!prefersReducedMotion) return;
+
+    if (phase === "stack-entering") {
       onEnterComplete();
     }
 
-    if (event.animationName === "stack-collapse") {
+    if (phase === "stack-exiting") {
+      onExitComplete();
+    }
+  }, [prefersReducedMotion, phase, onEnterComplete, onExitComplete]);
+
+  const handleAnimationEnd = (event: AnimationEvent<HTMLElement>) => {
+    if (event.target !== event.currentTarget) return;
+
+    if (event.animationName === "stack-emerge" && phase === "stack-entering") {
+      onEnterComplete();
+    }
+
+    if (event.animationName === "stack-collapse" && phase === "stack-exiting") {
       onExitComplete();
     }
   };
@@ -38,9 +58,10 @@ const StackExplorer = ({
       {activeStack === "backend" && (
         <section className="backend-stack" onAnimationEnd={handleAnimationEnd}>
           <h2>Backend Technologies</h2>
+
           <div className="technology-grid">
-            {backendTechnologies.map((bt) => (
-              <TechnologyCard technology={bt} key={bt.id} />
+            {backendTechnologies.map((technology) => (
+              <TechnologyCard technology={technology} key={technology.id} />
             ))}
           </div>
         </section>
@@ -49,9 +70,10 @@ const StackExplorer = ({
       {activeStack === "frontend" && (
         <section className="frontend-stack" onAnimationEnd={handleAnimationEnd}>
           <h2>Frontend Technologies</h2>
+
           <div className="technology-grid">
-            {frontendTechnologies.map((ft) => (
-              <TechnologyCard technology={ft} key={ft.id} />
+            {frontendTechnologies.map((technology) => (
+              <TechnologyCard technology={technology} key={technology.id} />
             ))}
           </div>
         </section>
