@@ -24,12 +24,13 @@ const useLongPress = ({
   const activePointerId = useRef<number | null>(null);
   const activeKey = useRef<string | null>(null);
 
-  const suppressClick = useRef(false);
 
   const pointerOrigin = useRef({
     x: 0,
     y: 0,
   });
+
+  const disabledRef = useRef(disabled);
 
   const callbacks = useRef({
     onShortPress,
@@ -37,11 +38,12 @@ const useLongPress = ({
   });
 
   useEffect(() => {
+    disabledRef.current = disabled;
     callbacks.current = {
       onShortPress,
       onLongPress,
     };
-  }, [onShortPress, onLongPress]);
+  }, [disabled, onShortPress, onLongPress]);
 
   const clearTracking = useCallback(() => {
     if (frameId.current !== null) {
@@ -62,11 +64,10 @@ const useLongPress = ({
   }, [clearTracking]);
 
   const completeLongPress = useCallback(() => {
-    suppressClick.current = true;
 
     cancel();
 
-    callbacks.current.onLongPress();
+    if (!disabledRef.current) callbacks.current.onLongPress();
   }, [cancel]);
 
   const start = useCallback(() => {
@@ -74,7 +75,6 @@ const useLongPress = ({
       return;
     }
 
-    suppressClick.current = true;
     startTime.current = performance.now();
 
     setProgress(0);
@@ -82,6 +82,11 @@ const useLongPress = ({
 
     const updateProgress = (now: number) => {
       if (startTime.current === null) {
+        return;
+      }
+
+      if (disabledRef.current) {
+        cancel();
         return;
       }
 
@@ -100,7 +105,7 @@ const useLongPress = ({
     };
 
     frameId.current = requestAnimationFrame(updateProgress);
-  }, [disabled, duration, completeLongPress]);
+  }, [disabled, duration, completeLongPress, cancel]);
 
   const finish = useCallback(() => {
     if (startTime.current === null) {
@@ -155,6 +160,9 @@ const useLongPress = ({
 
     if (distance > 12) {
       cancel();
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }
     }
   };
 
@@ -203,13 +211,8 @@ const useLongPress = ({
   };
 
   const onClick = (event: MouseEvent<HTMLButtonElement>) => {
-    if (suppressClick.current) {
-      suppressClick.current = false;
-      return;
-    }
-
     // Supports assistive technology activation.
-    if (!disabled && event.detail === 0) {
+    if (!disabled && event.detail === 0 && startTime.current === null) {
       callbacks.current.onShortPress();
     }
   };

@@ -2,7 +2,7 @@ import { useEffect, useId, useRef } from "react";
 
 import { X } from "lucide-react";
 
-import TechnologyCard from "./TechnologyCard";
+import TechnologyGroups from "./TechnologyGroups";
 
 import {
   backendTechnologies,
@@ -97,30 +97,14 @@ const StackModal = ({
           Select a technology to explore my skills and learning journey.
         </p>
 
-        <div className="stack-modal-grid">
-          {technologies.map((technology) => (
-            <TechnologyCard
-              key={technology.id}
-              technology={technology}
-              onTechnologySelect={onTechnologySelect}
-              isSelected={selectedTechnology?.id === technology.id}
-              disabled={false}
-            />
-          ))}
-        </div>
-
-        <div className="stack-modal-details" aria-live="polite">
-          {selectedTechnology ? (
-            <>
-              <h3>{selectedTechnology.name}</h3>
-
-              <p>{selectedTechnology.description}</p>
-            </>
-          ) : (
-            <p>Select a technology to view its details.</p>
-          )}
-        </div>
-
+        <TechnologyGroups
+            key={activeStack}
+            technologies={technologies}
+            selectedTechnology={selectedTechnology}
+            onTechnologySelect={onTechnologySelect}
+            disabled={false}
+            compact
+          />
         <button type="button" className="stack-modal-back" onClick={onClose}>
           Back to introduction
         </button>

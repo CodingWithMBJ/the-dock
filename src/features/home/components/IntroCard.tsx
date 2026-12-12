@@ -28,7 +28,7 @@ const introContent = {
   neutral: {
     title: "Mohamed Jalloh",
     subtitle: "Software Engineer",
-    description: "I engineer ideas with my code",
+    description: "I build responsive, accessible web applications with React, TypeScript and modern CSS.",
     icon: null,
   },
 
@@ -36,7 +36,7 @@ const introContent = {
     title: "Backend Engineering",
     subtitle: "Application Logic & Data",
     description:
-      "Developing my skills in application logic, REST APIs and relational databases.",
+      "Experience with REST APIs and relational databases, while deepening my Java and Spring Boot skills.",
     icon: Server,
   },
 

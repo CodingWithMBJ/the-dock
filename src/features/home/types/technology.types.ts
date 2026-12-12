@@ -5,4 +5,7 @@ export interface Technology {
   name: string;
   description: string;
   icon: IconType;
+  category: string;
+  experience: string;
+  status: "Project experience" | "Résumé skill" | "Currently studying" | "Familiarity";
 }

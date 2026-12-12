@@ -14,7 +14,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import { navigationItems } from "../features/dock/data/navigation";
 
-import { useEffect, useReducer, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 
 import {
   lifecycleReducer,
@@ -45,7 +45,15 @@ const Wrapper = () => {
     returnToIntro,
   } = useOpeningSequence(location.pathname, prefersReducedMotion);
 
-  const [isReturningToIntro, setIsReturningToIntro] = useState(false);
+  const [returnRequest, setIsReturningToIntro] = useState(false);
+  // A section URL takes precedence over a pending return request.
+  const isReturningToIntro = returnRequest && location.pathname === "/";
+  const [returnOrigin, setReturnOrigin] = useState(location.key);
+  if (returnRequest && location.pathname !== "/" && location.key !== returnOrigin) {
+    setIsReturningToIntro(false);
+  }
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const previousOpening = useRef(isOpening);
 
   const shouldSkipDockTransition = isCompactLayout || prefersReducedMotion;
 
@@ -110,6 +118,25 @@ const Wrapper = () => {
     }
   };
 
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented || isOpening ||
+          isReturningToIntro || !selected || document.querySelector("dialog[open]")) return;
+      if (isCompactLayout && selected === "home") return;
+      event.preventDefault();
+      navigate(isCompactLayout ? "/home" : "/");
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [isOpening, isReturningToIntro, selected, isCompactLayout, navigate]);
+
+  useEffect(() => {
+    if (previousOpening.current && !isOpening) {
+      wrapperRef.current?.querySelector<HTMLButtonElement>(".dock-theme-button")?.focus({ preventScroll: true });
+    }
+    previousOpening.current = isOpening;
+  }, [isOpening]);
+
   /* Request return to intro */
 
   const handleReturnToIntro = () => {
@@ -117,6 +144,7 @@ const Wrapper = () => {
       return;
     }
 
+    setReturnOrigin(location.key);
     setIsReturningToIntro(true);
 
     navigate("/", {
@@ -250,7 +278,7 @@ const Wrapper = () => {
   }, [prefersReducedMotion, lifecycle.phase, isOpening]);
 
   return (
-    <div className="wrapper" data-opening-phase={openingPhase}>
+    <div ref={wrapperRef} className="wrapper" data-opening-phase={openingPhase}>
       <AmbientEnvironment />
 
       <main inert={isOpening || isReturningToIntro}>

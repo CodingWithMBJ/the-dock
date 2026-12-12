@@ -12,7 +12,7 @@ export const professionalProfile: ProfessionalProfileData = {
   role: "Software Engineer",
 
   biography:
-    "I'm a software developer passionate about transforming ideas into meaningful digital experiences. My background in technical customer care has strengthened my problem-solving, communication and troubleshooting abilities. I'm focused on building responsive frontend applications while developing a strong foundation in backend engineering.",
+    "I'm a frontend-focused software engineer building responsive, accessible and maintainable web applications. My background in software engineering, coding instruction and enterprise IT support shapes how I solve problems, communicate technical ideas and build around user needs. I work with React, TypeScript and modern CSS, with additional experience in REST APIs, relational databases, authentication and testing.",
 
   github: "https://github.com/CodingWithMBJ",
 
@@ -39,25 +39,15 @@ export const profileTabs: ProfileTabItem[] = [
 export const profileSections: Record<ProfileTab, ProfileSection> = {
   experience: {
     title: "Professional Experience",
-    subtitle: "Technical Customer Care",
-
+    subtitle: "Engineering, Instruction & IT Support",
     description:
-      "My professional background in technical customer care has helped me develop a practical approach to understanding problems, investigating technical issues and communicating effective solutions.",
-
+      "My experience combines practical application development, technical education and enterprise troubleshooting.",
     highlights: [
-      "Investigating and troubleshooting technical issues.",
-      "Communicating technical information clearly.",
-      "Managing and following up on customer support requests.",
-      "Applying structured problem-solving approaches.",
+      "Software Engineering Trainee — Coding Temple (Oct 2025 – May 2026, Remote): developed frontend and full-stack applications, REST APIs, authentication, reusable components, tests and CI/CD workflows.",
+      "Coding Instructor — New Vision Foundation (Apr 2025 – Jun 2025, Hybrid): taught HTML, JavaScript, debugging and programming fundamentals through practical exercises.",
+      "Senior Assistant Help Desk Technician — DXC Technology (Jul 2023 – Sep 2024, Remote): diagnosed hardware, software and application issues and collaborated with enterprise technical teams.",
     ],
-
-    skills: [
-      "Technical Support",
-      "Troubleshooting",
-      "Communication",
-      "Problem Solving",
-      "Customer Care",
-    ],
+    skills: ["React", "JavaScript", "Technical Instruction", "Troubleshooting", "Communication", "Problem Solving"],
   },
 
   journey: {
@@ -79,24 +69,14 @@ export const profileSections: Record<ProfileTab, ProfileSection> = {
 
   education: {
     title: "Education & Learning",
-    subtitle: "Continuous Professional Development",
-
+    subtitle: "Certificates & Continuous Learning",
     description:
-      "I follow a structured, project-based approach to learning software engineering, combining technical study with practical implementation, debugging, testing and documentation.",
-
+      "Formal software engineering training and professional certificates complement my ongoing project-based learning.",
     highlights: [
-      "Frontend engineering and modern web development.",
-      "Object-oriented programming and software design.",
-      "Data structures, algorithms and problem solving.",
-      "Relational databases and backend development.",
+      "Coding Temple — Certificate, Software Engineering (Oct 2025 – May 2026).",
+      "Meta — Front-End Developer Professional Certificate (Nov 2024 – Jul 2025).",
+      "IBM — DevOps, Cloud, and Agile Foundations Specialization (May 2025).",
     ],
-
-    skills: [
-      "Web Development",
-      "Software Engineering",
-      "Data Structures",
-      "Database Fundamentals",
-      "Continuous Learning",
-    ],
+    skills: ["Frontend Engineering", "Software Engineering", "DevOps", "Cloud Foundations", "Agile"],
   },
 };

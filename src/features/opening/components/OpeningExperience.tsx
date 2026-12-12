@@ -125,6 +125,12 @@ const OpeningExperience = ({
       </button>
 
       {isWaiting && (
+        <button type="button" className="opening-keyboard-unlock" onClick={onUnlock}>
+          Unlock profile
+        </button>
+      )}
+
+      {isWaiting && (
         <div
           id="opening-instruction"
           className={[

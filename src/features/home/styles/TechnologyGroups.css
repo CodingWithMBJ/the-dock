@@ -1,0 +1,51 @@
+.technology-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+  min-width: 0;
+}
+
+.technology-categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.technology-categories button {
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-xs) var(--space-sm);
+  min-height: 44px;
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.technology-categories button[aria-pressed="true"] {
+  color: var(--text-primary);
+  border-color: var(--color-accent);
+  background: var(--color-glow);
+}
+
+.technology-categories button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.technology-categories button:disabled { cursor: default; }
+.technology-groups .technology-card span { overflow-wrap: anywhere; text-align: center; }
+.technology-groups .technology-status { color: var(--color-accent); font-size: var(--text-xs); }
+
+/* Keep the enlarged desktop explorer clear of the bottom dock. */
+.stack-explorer :is(.backend-stack, .frontend-stack) {
+  max-height: calc(100dvh - 180px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  justify-content: flex-start;
+}
+.stack-explorer .technology-groups { flex-shrink: 0; }
+.stack-explorer .stack-header { flex-shrink: 0; }

@@ -8,6 +8,24 @@ export const projectStatusLabels: Record<ProjectStatus, string> = {
 
 export const projects: Project[] = [
   {
+    id: "maj-general-maintenance",
+    name: "MAJ General Maintenance",
+    category: "Client Website",
+    status: "completed",
+    description:
+      "A deployed customer-facing website for a general maintenance business, built around real stakeholder requirements.",
+    technologies: ["React", "TypeScript", "Vite"],
+    caseStudy: {
+      objective: "Deliver a responsive website that communicates the business's services, branding and project information to customers.",
+      architecture: "Reusable, data-driven React components organized around services, projects, testimonials, FAQs, contact and calls to action.",
+      implementation: "Designed, developed and deployed the website while working directly with the business owner to translate requirements into customer-facing interfaces.",
+      challenges: "Translating stakeholder requirements, branding and customer needs into a coherent responsive experience.",
+      testing: "Detailed project-specific test results are not documented here.",
+      lessons: "The project demonstrates the importance of stakeholder communication and reusable components in delivering a business website.",
+    },
+  },
+
+  {
     id: "the-dock",
     name: "The Dock",
     category: "Interactive Portfolio",
@@ -43,6 +61,24 @@ export const projects: Project[] = [
 
       lessons:
         "Separating application state from presentation and isolating animation responsibilities makes complex interfaces easier to maintain and debug.",
+    },
+  },
+
+  {
+    id: "e-commerce",
+    name: "E-Commerce Web Application",
+    category: "Web Application",
+    status: "completed",
+    description:
+      "An e-commerce application featuring product interfaces, shopping cart functionality, authentication and persistent application data.",
+    technologies: ["React", "TypeScript", "Firebase", "Redux Toolkit"],
+    caseStudy: {
+      objective: "Build an e-commerce experience with product browsing, cart functionality and authentication.",
+      architecture: "React and TypeScript interfaces with Redux Toolkit for shared client state and Firebase for persistent application data.",
+      implementation: "Developed product interfaces, shopping cart functionality, authentication and persistent data.",
+      challenges: "Coordinating shared application state, cart interactions and persistent data.",
+      testing: "Detailed project-specific test results are not documented here.",
+      lessons: "The project demonstrates shared state management and the integration of frontend interfaces with persistent application data.",
     },
   },
 

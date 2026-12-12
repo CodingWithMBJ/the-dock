@@ -185,6 +185,30 @@ const Dock = ({
     };
   }, [isPositioning, isOpening, openingPhase, updateAmbientPosition]);
 
+  useEffect(() => {
+    const handleResize = () => {
+      const dock = dockRef.current;
+      if (!dock) return;
+      if (canDrag && !isInteractionDisabled) {
+        const pointer = activePointerId.current;
+        activePointerId.current = null;
+        isDragging.current = false;
+        if (pointer !== null && dock.hasPointerCapture(pointer)) {
+          dock.releasePointerCapture(pointer);
+        }
+        const rect = dock.getBoundingClientRect();
+        const x = currentOffset.current.x + Math.max(-rect.left, Math.min(0, window.innerWidth - rect.right));
+        const y = currentOffset.current.y + Math.max(-rect.top, Math.min(0, window.innerHeight - rect.bottom));
+        currentOffset.current = { x, y };
+        dragOffset.current = { x, y };
+        dock.style.transform = `translate(${x}px, ${y}px)`;
+      }
+      if (!isOpening) updateAmbientPosition();
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [canDrag, isInteractionDisabled, isOpening, updateAmbientPosition]);
+
   const triggerFlash = (element: HTMLDivElement) => {
     if (isInteractionDisabled || isHolding) {
       return;

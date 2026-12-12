@@ -5,7 +5,7 @@ import {
   frontendTechnologies,
 } from "../data/technologies";
 
-import TechnologyCard from "./TechnologyCard";
+import TechnologyGroups from "./TechnologyGroups";
 
 import type { StackSelection, StackPhase } from "../types/stack.types";
 
@@ -99,25 +99,13 @@ const StackExplorer = ({
             </button>
           </header>
 
-          <div className="technology-grid">
-            {technologies.map((technology) => (
-              <TechnologyCard
-                key={technology.id}
-                technology={technology}
-                onTechnologySelect={onTechnologySelect}
-                isSelected={selectedTechnology?.id === technology.id}
-                disabled={phase !== "stack-active"}
-              />
-            ))}
-          </div>
-
-          {selectedTechnology && (
-            <div className="technology-details" aria-live="polite">
-              <h3>{selectedTechnology.name}</h3>
-
-              <p>{selectedTechnology.description}</p>
-            </div>
-          )}
+          <TechnologyGroups
+            key={activeStack}
+            technologies={technologies}
+            selectedTechnology={selectedTechnology}
+            onTechnologySelect={onTechnologySelect}
+            disabled={phase !== "stack-active"}
+          />
         </section>
       )}
     </section>
