@@ -1,13 +1,22 @@
+/* =========================================
+   DOCK SURFACE
+   ========================================= */
+
 .dock-surface {
   display: flex;
   align-items: center;
+
   background-color: var(--bg-surface);
+
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
+
   padding: var(--space-md);
   gap: var(--space-xs);
+
   position: relative;
   isolation: isolate;
+
   transition:
     background-color var(--duration-theme) var(--ease-move),
     border-color var(--duration-theme) var(--ease-move),
@@ -16,23 +25,31 @@
 
 .dock-surface:hover {
   border-color: var(--color-accent);
-  box-shadow: 0 0 24px 0 var(--color-glow);
+  box-shadow: 0 0 24px var(--color-glow);
 }
 
 .dock-surface::after {
   content: "";
+
   position: absolute;
   inset: 0;
+
   border-radius: inherit;
   background-color: var(--color-accent);
+
   z-index: -1;
   pointer-events: none;
+
   opacity: 0;
 }
 
 .dock-surface.flash::after {
   animation: dock-flash var(--duration-flash);
 }
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
 
 .dock-surface > nav {
   display: flex;
@@ -43,12 +60,18 @@
   display: flex;
   justify-content: center;
   align-items: center;
+
+  flex-shrink: 0;
+
   background-color: unset;
   border: none;
+
   cursor: pointer;
   color: var(--color-accent);
+
   width: 44px;
   height: 44px;
+
   transition:
     background-color var(--duration-theme) var(--ease-move),
     color var(--duration-theme) var(--ease-move);
@@ -57,27 +80,136 @@
 .dock-surface button:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+
   border-radius: var(--radius-full);
-}
-
-.dock-position {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  transition: top var(--duration-dock-return) var(--ease-move);
-}
-
-.dock-position.bottom {
-  top: calc(100% - 39px - var(--space-lg));
 }
 
 .dock-surface button.active {
   background-color: var(--color-accent);
   color: var(--bg-surface);
+
   border-radius: var(--radius-full);
 }
+
+/* =========================================
+   THEME BUTTON AND HOLD PROGRESS
+   ========================================= */
+
+.dock-theme-button {
+  position: relative;
+
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-hold-progress {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  transform: rotate(-90deg);
+
+  pointer-events: none;
+}
+
+.theme-progress-track,
+.theme-progress-value {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.theme-progress-track {
+  opacity: 0.15;
+}
+
+.theme-progress-value {
+  stroke-linecap: round;
+}
+
+/* Theme button instructions */
+
+.theme-button-hint {
+  position: absolute;
+
+  bottom: calc(100% + var(--space-xl));
+  right: 0;
+
+  width: max-content;
+  max-width: 240px;
+
+  padding: var(--space-xs) var(--space-sm);
+
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  text-align: center;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateY(4px);
+
+  pointer-events: none;
+
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 180ms;
+}
+
+.dock-theme-button:hover .theme-button-hint,
+.dock-theme-button:focus-visible .theme-button-hint,
+.dock-theme-button.holding .theme-button-hint {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translateY(0);
+}
+
+.dock-opening .theme-button-hint,
+.dock-returning .theme-button-hint {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* =========================================
+   POSITIONING
+   ========================================= */
+
+.dock-position {
+  --opening-radius: calc(22px + var(--space-md) + 1px);
+
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 2;
+
+  transition: top var(--duration-dock-return) var(--ease-move);
+}
+
+.dock-position.bottom {
+  top: calc(100% - var(--opening-radius) - var(--space-lg));
+}
+
+/* =========================================
+   DRAGGING
+   ========================================= */
 
 .dock-draggable {
   transform: translate(0px, 0px);
@@ -87,9 +219,15 @@
   transition: transform var(--duration-dock-return) var(--ease-move);
 }
 
+/* =========================================
+   FLOATING
+   ========================================= */
+
 .dock-floatable {
   transform: translateY(0px);
+
   animation: dock-float var(--duration-float) var(--ease-move) infinite;
+
   transition: --float-amplitude var(--duration-settle) var(--ease-move);
 }
 
@@ -101,69 +239,74 @@
 
 .dock-draggable:hover .dock-floatable,
 .dock-draggable:focus-within .dock-floatable,
-.dock-position.positioning .dock-floatable {
+.dock-position.positioning .dock-floatable,
+.dock-holding .dock-floatable,
+.dock-returning .dock-floatable {
   --float-amplitude: 0px;
 }
 
 @keyframes dock-float {
-  0% {
-    transform: translateY(0px);
-  }
-  25% {
-    transform: translateY(calc(var(--float-amplitude) * -1));
-  }
-  50% {
-    transform: translateY(0px);
-  }
-  75% {
-    transform: translateY(var(--float-amplitude));
-  }
+  0%,
+  50%,
   100% {
     transform: translateY(0px);
   }
+
+  25% {
+    transform: translateY(calc(var(--float-amplitude) * -1));
+  }
+
+  75% {
+    transform: translateY(var(--float-amplitude));
+  }
 }
+
+/* =========================================
+   INTERACTION FLASH
+   ========================================= */
 
 @keyframes dock-flash {
   from {
     transform: scale(1);
     opacity: 1;
   }
+
   to {
     transform: scale(2);
     opacity: 0;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dock-floatable {
-    animation: none;
-  }
-
-  .dock-surface.flash::after {
-    animation: none;
-  }
-  .dock-position,
-  .dock-draggable.resetting {
-    transition: none;
-  }
-}
+/* =========================================
+   COMPACT DOCK
+   ========================================= */
 
 @media (max-width: 1024px), (pointer: coarse) {
   .dock-position.center,
   .dock-position.bottom {
     position: fixed;
+
     top: auto;
+
     bottom: calc(env(safe-area-inset-bottom, 0px) + var(--space-lg));
+
     left: 50%;
+
     transform: translateX(-50%);
+
     transition: none;
   }
+
   .dock-floatable {
     animation: none;
   }
 }
 
 @media (max-width: 480px) {
+  .dock-position {
+    --opening-radius: calc(22px + var(--space-xs) + 1px);
+  }
+
   .dock-surface {
     padding: var(--space-xs);
     gap: var(--space-2xs);
@@ -171,5 +314,406 @@
 
   .dock-surface > nav {
     gap: var(--space-2xs);
+  }
+}
+
+/* =========================================
+   OPENING EXPERIENCE: SHARED RULES
+   ========================================= */
+
+.dock-position.dock-opening {
+  position: fixed;
+
+  top: 50%;
+  bottom: auto;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  transition: none;
+
+  pointer-events: none;
+}
+
+.dock-opening .dock-floatable {
+  animation: none;
+  transition: none;
+}
+
+.dock-opening .dock-draggable,
+.dock-opening .dock-surface {
+  transition: none;
+}
+
+.dock-opening-brand,
+.dock-opening-waiting,
+.dock-opening-closing-circle,
+.dock-opening-brand-restoring {
+  visibility: hidden;
+}
+
+/* =========================================
+   THEME-ONLY SURFACE
+   ========================================= */
+
+.dock-opening-theme-revealing .dock-surface,
+.dock-opening-theme-positioning .dock-surface,
+.dock-opening-theme-returning .dock-surface,
+.dock-opening-theme-hiding .dock-surface {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.dock-opening-theme-revealing .dock-surface > nav,
+.dock-opening-theme-positioning .dock-surface > nav,
+.dock-opening-theme-returning .dock-surface > nav,
+.dock-opening-theme-hiding .dock-surface > nav {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Circular background behind theme button */
+
+.dock-opening-theme-revealing .dock-theme-button::before,
+.dock-opening-theme-positioning .dock-theme-button::before,
+.dock-opening-theme-returning .dock-theme-button::before,
+.dock-opening-theme-hiding .dock-theme-button::before {
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: calc(var(--opening-radius) * 2);
+  height: calc(var(--opening-radius) * 2);
+
+  transform: translate(-50%, -50%);
+
+  background-color: var(--bg-surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  pointer-events: none;
+}
+
+.dock-opening .dock-theme-button .dock-icon {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   FORWARD: THEME REVEAL
+   ========================================= */
+
+.dock-opening-theme-revealing .dock-floatable,
+.dock-opening-theme-hiding .dock-floatable {
+  transform: translateX(calc(var(--opening-radius) - 50%));
+}
+
+.dock-opening-theme-revealing .dock-theme-button {
+  animation: dock-theme-pop 350ms ease-out both;
+}
+
+.dock-opening-theme-revealing .dock-icon {
+  animation: dock-theme-icon-pop 350ms ease-out both;
+}
+
+@keyframes dock-theme-pop {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dock-theme-icon-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  65% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Theme flash */
+
+.dock-opening-theme-revealing .dock-theme-button::after {
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: calc(var(--opening-radius) * 2);
+  height: calc(var(--opening-radius) * 2);
+
+  border-radius: var(--radius-full);
+
+  background-color: var(--color-accent);
+
+  pointer-events: none;
+
+  animation: dock-theme-flash 350ms ease-out both;
+}
+
+@keyframes dock-theme-flash {
+  from {
+    opacity: 0.8;
+
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  to {
+    opacity: 0;
+
+    transform: translate(-50%, -50%) scale(2);
+  }
+}
+
+/* =========================================
+   FORWARD: THEME SLIDES RIGHT
+   ========================================= */
+
+.dock-opening-theme-positioning .dock-floatable {
+  animation: dock-theme-position 550ms ease-in-out both;
+}
+
+@keyframes dock-theme-position {
+  from {
+    transform: translateX(calc(var(--opening-radius) - 50%));
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* =========================================
+   FORWARD: DOCK REVEALS LEFT
+   ========================================= */
+
+.dock-opening-expanding .dock-floatable,
+.dock-opening-retracting .dock-floatable {
+  transform: translateX(0);
+}
+
+.dock-opening-expanding .dock-surface {
+  animation: dock-opening-expand 700ms ease-in-out both;
+}
+
+.dock-opening-expanding .dock-surface > nav {
+  animation: dock-navigation-reveal 700ms ease-out both;
+}
+
+@keyframes dock-opening-expand {
+  from {
+    clip-path: inset(0 0 0 calc(100% - var(--opening-radius) * 2) round 9999px);
+  }
+
+  to {
+    clip-path: inset(0 round 9999px);
+  }
+}
+
+@keyframes dock-navigation-reveal {
+  0%,
+  15% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   FORWARD: FINAL POSITION
+   ========================================= */
+
+.dock-position.dock-opening-settling {
+  animation: dock-opening-settle 1ms linear both;
+}
+
+@keyframes dock-opening-settle {
+  from,
+  to {
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* =========================================
+   REVERSE: RETURN DOCK TO CENTER
+   ========================================= */
+
+.dock-position.dock-opening-return-centering {
+  animation: dock-return-center 400ms ease-in-out both;
+}
+
+@keyframes dock-return-center {
+  from,
+  to {
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* =========================================
+   REVERSE: RETRACT DOCK TOWARD THEME
+   ========================================= */
+
+.dock-opening-retracting .dock-surface {
+  animation: dock-opening-retract 700ms ease-in-out both;
+}
+
+.dock-opening-retracting .dock-surface > nav {
+  animation: dock-navigation-hide 500ms ease-in both;
+}
+
+@keyframes dock-opening-retract {
+  from {
+    clip-path: inset(0 round 9999px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 calc(100% - var(--opening-radius) * 2) round 9999px);
+  }
+}
+
+@keyframes dock-navigation-hide {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   REVERSE: THEME RETURNS TO CENTER
+   ========================================= */
+
+.dock-opening-theme-returning .dock-floatable {
+  animation: dock-theme-return 550ms ease-in-out both;
+}
+
+@keyframes dock-theme-return {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(var(--opening-radius) - 50%));
+  }
+}
+
+/* =========================================
+   REVERSE: THEME ICON DISAPPEARS
+   ========================================= */
+
+.dock-opening-theme-hiding .dock-theme-button {
+  animation: dock-theme-hide 350ms ease-in both;
+}
+
+.dock-opening-theme-hiding .dock-icon {
+  animation: dock-theme-icon-hide 350ms ease-in both;
+}
+
+@keyframes dock-theme-hide {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dock-theme-icon-hide {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+/* =========================================
+   MOBILE OPENING AND RETURN
+   ========================================= */
+
+@media (max-width: 1024px), (pointer: coarse) {
+  .dock-position.dock-opening-settling {
+    animation: dock-opening-settle 400ms ease-in-out both;
+  }
+
+  @keyframes dock-opening-settle {
+    from {
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    to {
+      top: calc(
+        100dvh - env(safe-area-inset-bottom, 0px) - var(--space-lg) -
+          var(--opening-radius)
+      );
+
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  @keyframes dock-return-center {
+    from {
+      top: calc(
+        100dvh - env(safe-area-inset-bottom, 0px) - var(--space-lg) -
+          var(--opening-radius)
+      );
+
+      transform: translate(-50%, -50%);
+    }
+
+    to {
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-floatable,
+  .dock-surface.flash::after {
+    animation: none;
+  }
+
+  .dock-position,
+  .dock-draggable.resetting,
+  .theme-button-hint {
+    transition: none;
+  }
+
+  .dock-position.dock-opening,
+  .dock-opening .dock-floatable,
+  .dock-opening .dock-surface,
+  .dock-opening .dock-surface > nav,
+  .dock-opening .dock-theme-button,
+  .dock-opening .dock-icon,
+  .dock-opening .dock-theme-button::after,
+  .dock-opening .dock-surface::after {
+    animation: none !important;
   }
 }
