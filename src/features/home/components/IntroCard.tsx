@@ -1,9 +1,18 @@
-import { ChevronLeft, ChevronRight, Mail, RotateCcw } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Mail,
+  RotateCcw,
+  Monitor,
+  Server,
+} from "lucide-react";
+
 import { FaLinkedin } from "react-icons/fa";
 import { SiGithub } from "react-icons/si";
 import { useLayoutEffect, useRef } from "react";
 
 import "../styles/IntroCard.css";
+
 import type { StackPhase, StackSelection } from "../types/stack.types";
 
 interface IntroCardProps {
@@ -13,6 +22,31 @@ interface IntroCardProps {
   phase: StackPhase;
 }
 
+const introContent = {
+  neutral: {
+    title: "Mohamed Jalloh",
+    subtitle: "Software Engineer",
+    description: "I engineer ideas with my code",
+    icon: null,
+  },
+
+  backend: {
+    title: "Backend Engineering",
+    subtitle: "Application Logic & Data",
+    description:
+      "Developing my skills in application logic, REST APIs and relational databases.",
+    icon: Server,
+  },
+
+  frontend: {
+    title: "Frontend Engineering",
+    subtitle: "Interfaces & Experiences",
+    description:
+      "Building responsive, accessible and interactive web experiences.",
+    icon: Monitor,
+  },
+};
+
 const IntroCard = ({
   onStackSelect,
   onPositionComplete,
@@ -20,6 +54,12 @@ const IntroCard = ({
   phase,
 }: IntroCardProps) => {
   const articleRef = useRef<HTMLElement>(null);
+
+  const isNeutral = activeStack === "neutral";
+
+  const content = introContent[activeStack];
+
+  const ContentIcon = content.icon;
 
   useLayoutEffect(() => {
     if (phase !== "intro-positioning") return;
@@ -62,55 +102,68 @@ const IntroCard = ({
   }, [activeStack, phase, onPositionComplete]);
 
   return (
-    <article className="intro-card" ref={articleRef}>
+    <article className="intro-card" ref={articleRef} data-mode={activeStack}>
       <header>
-        <p>CodingWithMBJ</p>
-        <h1>Mohamed Jalloh</h1>
-        <p>Software Engineer</p>
+        <p className="intro-brand">CodingWithMBJ</p>
+
+        {ContentIcon && (
+          <ContentIcon className="intro-stack-icon" aria-hidden="true" />
+        )}
+
+        <h1>{content.title}</h1>
+
+        <p className="intro-subtitle">{content.subtitle}</p>
 
         <div className="intro-description">
-          <p>I engineer ideas with my code</p>
+          <p>{content.description}</p>
         </div>
       </header>
 
-      <nav className="professional-links" aria-label="professional-links">
-        <ul>
-          <li>
-            <a href="https://github.com/CodingWithMBJ" aria-label="Github">
-              <SiGithub size={24} className="social-icon" />
-              GitHub
-            </a>
-          </li>
+      {isNeutral && (
+        <nav className="professional-links" aria-label="Professional links">
+          <ul>
+            <li>
+              <a href="https://github.com/CodingWithMBJ" aria-label="GitHub">
+                <SiGithub
+                  size={24}
+                  className="social-icon"
+                  aria-hidden="true"
+                />
+                GitHub
+              </a>
+            </li>
 
-          <li>
-            <a
-              href="https://www.linkedin.com/in/abooabdillaahmbj/"
-              aria-label="Linkedin"
-            >
-              <FaLinkedin size={24} className="social-icon" />
-              Linkedin
-            </a>
-          </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/abooabdillaahmbj/"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedin
+                  size={24}
+                  className="social-icon"
+                  aria-hidden="true"
+                />
+                LinkedIn
+              </a>
+            </li>
 
-          <li>
-            <a href="mailto:codingwithmbj@gmail.com" aria-label="Email">
-              <Mail size={24} className="social-icon" />
-              Mail
-            </a>
-          </li>
-
-          {/* <li>
-            <a href="" aria-label="Resume">
-              <FileText size={24} className="social-icon" />
-              Resume
-            </a>
-          </li> */}
-        </ul>
-      </nav>
+            <li>
+              <a href="mailto:codingwithmbj@gmail.com" aria-label="Email">
+                <Mail size={24} className="social-icon" aria-hidden="true" />
+                Mail
+              </a>
+            </li>
+          </ul>
+        </nav>
+      )}
 
       <div className="intro-controls">
-        <button type="button" onClick={() => onStackSelect("backend")}>
-          <ChevronLeft className="icon" />
+        <button
+          type="button"
+          onClick={() => onStackSelect("backend")}
+          aria-pressed={activeStack === "backend"}
+        >
+          <ChevronLeft className="icon" aria-hidden="true" />
           Backend
         </button>
 
@@ -119,12 +172,16 @@ const IntroCard = ({
           onClick={() => onStackSelect("neutral")}
           aria-label="Reset stack exploration"
         >
-          <RotateCcw className="icon" />
+          <RotateCcw className="icon" aria-hidden="true" />
         </button>
 
-        <button type="button" onClick={() => onStackSelect("frontend")}>
+        <button
+          type="button"
+          onClick={() => onStackSelect("frontend")}
+          aria-pressed={activeStack === "frontend"}
+        >
           Frontend
-          <ChevronRight className="icon" />
+          <ChevronRight className="icon" aria-hidden="true" />
         </button>
       </div>
     </article>

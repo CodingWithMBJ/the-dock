@@ -10,27 +10,63 @@
   container-type: inline-size;
 }
 
-.intro-card h1 {
-  color: var(--text-primary);
-  font-size: clamp(1.25rem, 8cqi, 3rem);
-  text-align: center;
-}
-.intro-card p {
-  color: var(--text-secondary);
-}
-
 .intro-card header {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-xs);
+  text-align: center;
 }
+
+.intro-card h1 {
+  color: var(--text-primary);
+  font-size: clamp(1.25rem, 8cqi, 3rem);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.intro-card p {
+  color: var(--text-secondary);
+}
+
+.intro-brand {
+  font-size: var(--text-sm);
+}
+
+.intro-subtitle {
+  font-size: var(--text-md);
+}
+
+.intro-description {
+  text-align: center;
+  line-height: 1.6;
+}
+
+.intro-stack-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--color-accent);
+  margin-block: var(--space-sm);
+}
+
+.intro-card[data-mode="backend"] h1,
+.intro-card[data-mode="frontend"] h1 {
+  font-size: clamp(1.125rem, 7cqi, 2rem);
+}
+
+.intro-card[data-mode="backend"] .intro-description,
+.intro-card[data-mode="frontend"] .intro-description {
+  font-size: var(--text-sm);
+}
+
 .professional-links ul {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   list-style-type: none;
   gap: var(--space-lg);
 }
+
 .professional-links a {
   display: flex;
   flex-direction: column;
@@ -50,6 +86,9 @@
 .intro-controls {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
 }
 
 .intro-card button {
@@ -62,18 +101,43 @@
   border: 1px solid var(--border);
   padding: var(--space-xs);
   gap: var(--space-xs);
+  font-size: var(--text-xs);
+  min-height: 40px;
   transition:
     outline var(--duration-feedback) var(--ease-move),
     border var(--duration-feedback) var(--ease-move),
     background-color var(--duration-feedback) var(--ease-move);
 }
 
+.intro-card button .icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 .intro-card button:focus-visible {
-  outline: solid var(--text-primary);
+  outline: 2px solid var(--text-primary);
   outline-offset: 3px;
 }
+
 .intro-card button:hover {
-  border: 1px solid var(--border);
+  border-color: var(--color-accent);
   background-color: var(--bg-primary);
   cursor: pointer;
+}
+
+.intro-card button[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+@container (max-width: 280px) {
+  .intro-controls {
+    justify-content: center;
+  }
+
+  .intro-card button {
+    gap: var(--space-2xs);
+  }
 }
