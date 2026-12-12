@@ -9,6 +9,8 @@ import TechnologyCard from "./TechnologyCard";
 
 import type { StackSelection, StackPhase } from "../types/stack.types";
 
+import type { Technology } from "../types/technology.types";
+
 import "../styles/StackExplorer.css";
 import useMediaQuery from "../../../shared/hooks/useMediaQuery";
 
@@ -17,6 +19,10 @@ interface StackExplorerProps {
   onEnterComplete: () => void;
   onExitComplete: () => void;
   phase: StackPhase;
+  selectedTechnology: Technology | null;
+  onTechnologySelect: (technology: Technology) => void;
+  onStackLock: () => void;
+  isLocked: boolean;
 }
 
 const StackExplorer = ({
@@ -24,6 +30,10 @@ const StackExplorer = ({
   onEnterComplete,
   onExitComplete,
   phase,
+  selectedTechnology,
+  onTechnologySelect,
+  onStackLock,
+  isLocked,
 }: StackExplorerProps) => {
   const prefersReducedMotion = useMediaQuery(
     "(prefers-reduced-motion: reduce)",
@@ -53,29 +63,61 @@ const StackExplorer = ({
     }
   };
 
+  const isBackend = activeStack === "backend";
+
+  const technologies = isBackend ? backendTechnologies : frontendTechnologies;
+
+  const stackTitle = isBackend
+    ? "Backend Technologies"
+    : "Frontend Technologies";
+
+  const stackClassName = isBackend ? "backend-stack" : "frontend-stack";
+
   return (
-    <section className="stack-explorer" data-phase={phase}>
-      {activeStack === "backend" && (
-        <section className="backend-stack" onAnimationEnd={handleAnimationEnd}>
-          <h2>Backend Technologies</h2>
+    <section
+      className="stack-explorer"
+      data-phase={phase}
+      data-locked={isLocked}
+    >
+      {activeStack !== "neutral" && (
+        <section
+          key={activeStack}
+          className={stackClassName}
+          onAnimationEnd={handleAnimationEnd}
+          onClick={onStackLock}
+        >
+          <header className="stack-header">
+            <h2>{stackTitle}</h2>
+
+            <button
+              type="button"
+              className="stack-lock-button"
+              onClick={onStackLock}
+              disabled={isLocked || phase !== "stack-active"}
+            >
+              {isLocked ? "Stack locked" : "Lock stack"}
+            </button>
+          </header>
 
           <div className="technology-grid">
-            {backendTechnologies.map((technology) => (
-              <TechnologyCard technology={technology} key={technology.id} />
+            {technologies.map((technology) => (
+              <TechnologyCard
+                key={technology.id}
+                technology={technology}
+                onTechnologySelect={onTechnologySelect}
+                isSelected={selectedTechnology?.id === technology.id}
+                disabled={phase !== "stack-active"}
+              />
             ))}
           </div>
-        </section>
-      )}
 
-      {activeStack === "frontend" && (
-        <section className="frontend-stack" onAnimationEnd={handleAnimationEnd}>
-          <h2>Frontend Technologies</h2>
+          {selectedTechnology && (
+            <div className="technology-details" aria-live="polite">
+              <h3>{selectedTechnology.name}</h3>
 
-          <div className="technology-grid">
-            {frontendTechnologies.map((technology) => (
-              <TechnologyCard technology={technology} key={technology.id} />
-            ))}
-          </div>
+              <p>{selectedTechnology.description}</p>
+            </div>
+          )}
         </section>
       )}
     </section>

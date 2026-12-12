@@ -76,6 +76,27 @@
   outline-offset: 3px;
 }
 
+.technology-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: var(--space-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-primary);
+}
+
+.technology-details h3 {
+  color: var(--text-primary);
+  font-size: var(--text-lg);
+}
+
+.technology-details p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
 /* Stack emergence */
 
 .stack-explorer[data-phase="stack-entering"]

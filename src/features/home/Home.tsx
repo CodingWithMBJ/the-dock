@@ -4,6 +4,7 @@ import IntroCard from "./components/IntroCard";
 import StackExplorer from "./components/StackExplorer";
 
 import type { StackSelection } from "./types/stack.types";
+import type { Technology } from "./types/technology.types";
 
 import {
   initialStackLifecycleState,
@@ -21,16 +22,41 @@ const Home = () => {
 
   const [isLocked, setIsLocked] = useState(false);
 
+  const [selectedTechnology, setSelectedTechnology] =
+    useState<Technology | null>(null);
+
   const isCompact = useMediaQuery("(max-width: 1024px), (pointer: coarse)");
 
-  // Intentional button selection.
+  // Intentional stack selection.
   const handleStackSelect = (selectedStack: StackSelection) => {
     setIsLocked(selectedStack !== "neutral");
+
+    if (
+      selectedStack === "neutral" ||
+      selectedStack !== lifecycle.requestedStack
+    ) {
+      setSelectedTechnology(null);
+    }
 
     dispatch({
       type: "STACK_REQUESTED",
       stack: selectedStack,
     });
+  };
+
+  // Lock the currently revealed stack.
+  const handleStackLock = () => {
+    if (lifecycle.phase !== "stack-active") return;
+
+    setIsLocked(true);
+  };
+
+  // Technology selection.
+  const handleTechnologySelect = (technology: Technology) => {
+    if (lifecycle.phase !== "stack-active") return;
+
+    setSelectedTechnology(technology);
+    setIsLocked(true);
   };
 
   // IntroCard positioning completion.
@@ -81,10 +107,8 @@ const Home = () => {
       // Match the neutral IntroCard sizing in Home.css.
       const neutralCardWidth = Math.min(contentWidth * 0.85, 800);
 
-      // Calculate available space relative to the viewport.
       const sideSpace = (viewportWidth - neutralCardWidth) / 2;
 
-      // Maintain clearance around the IntroCard.
       const activationWidth = Math.max(0, sideSpace - 24);
 
       const leftBoundary = activationWidth;
@@ -98,10 +122,11 @@ const Home = () => {
         currentZone = "frontend";
       }
 
-      // Avoid unnecessary state updates.
       if (lifecycle.requestedStack === currentZone) {
         return;
       }
+
+      setSelectedTechnology(null);
 
       dispatch({
         type: "STACK_REQUESTED",
@@ -135,6 +160,10 @@ const Home = () => {
         onEnterComplete={handleStackEnterComplete}
         onExitComplete={handleStackExitComplete}
         phase={lifecycle.phase}
+        selectedTechnology={selectedTechnology}
+        onTechnologySelect={handleTechnologySelect}
+        onStackLock={handleStackLock}
+        isLocked={isLocked}
       />
     </section>
   );

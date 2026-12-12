@@ -26,3 +26,14 @@
   outline: solid var(--text-primary);
   outline-offset: 3px;
 }
+
+.technology-card[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 0 16px var(--color-glow);
+}
+
+.technology-card:disabled {
+  cursor: default;
+}
