@@ -21,8 +21,6 @@ interface StackExplorerProps {
   phase: StackPhase;
   selectedTechnology: Technology | null;
   onTechnologySelect: (technology: Technology) => void;
-  onStackLock: () => void;
-  isLocked: boolean;
 }
 
 const StackExplorer = ({
@@ -32,8 +30,6 @@ const StackExplorer = ({
   phase,
   selectedTechnology,
   onTechnologySelect,
-  onStackLock,
-  isLocked,
 }: StackExplorerProps) => {
   const prefersReducedMotion = useMediaQuery(
     "(prefers-reduced-motion: reduce)",
@@ -74,29 +70,15 @@ const StackExplorer = ({
   const stackClassName = isBackend ? "backend-stack" : "frontend-stack";
 
   return (
-    <section
-      className="stack-explorer"
-      data-phase={phase}
-      data-locked={isLocked}
-    >
+    <section className="stack-explorer" data-phase={phase}>
       {activeStack !== "neutral" && (
         <section
           key={activeStack}
           className={stackClassName}
           onAnimationEnd={handleAnimationEnd}
-          onClick={onStackLock}
         >
           <header className="stack-header">
             <h2>{stackTitle}</h2>
-
-            <button
-              type="button"
-              className="stack-lock-button"
-              onClick={onStackLock}
-              disabled={isLocked || phase !== "stack-active"}
-            >
-              {isLocked ? "Stack locked" : "Lock stack"}
-            </button>
           </header>
 
           <TechnologyGroups

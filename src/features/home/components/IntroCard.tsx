@@ -28,7 +28,8 @@ const introContent = {
   neutral: {
     title: "Mohamed Jalloh",
     subtitle: "Software Engineer",
-    description: "I build responsive, accessible web applications with React, TypeScript and modern CSS.",
+    description:
+      "I build responsive, accessible web applications with React, TypeScript and modern CSS.",
     icon: null,
   },
 
@@ -178,7 +179,7 @@ const IntroCard = ({
           Backend
         </button>
 
-        {!isCompact && (
+        {!isCompact && !isNeutral && (
           <button
             type="button"
             onClick={() => onStackSelect("neutral")}
