@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const firstProject = "MAJ General Maintenance";
-const secondProject = "The Dock";
+const firstProject = "FinSight";
+const secondProject = "MAJ General Maintenance";
 
 const workspace = (page: Page) => page.locator(".projects-workspace");
 
@@ -145,6 +145,21 @@ test.describe("Desktop Projects", () => {
     page,
   }) => {
     await toggle(page).scrollIntoViewIfNeeded();
+
+    // Wait for font layout and entrance animations before measuring.
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+
+    await expect
+      .poll(() => scene(page).evaluate((element) => {
+        for (let current: Element | null = element; current; current = current.parentElement) {
+          if (current.getAnimations().some((animation) =>
+            Number.isFinite(animation.effect?.getComputedTiming().endTime) &&
+            (animation.playState === "running" || animation.pending)
+          )) return false;
+        }
+        return true;
+      }))
+      .toBe(true);
 
     const before = await scene(page).boundingBox();
 

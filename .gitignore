@@ -30,3 +30,7 @@ dist-ssr
 /playwright-report/
 /playwright/.cache/
 /blob-report/
+
+# Temporary layout diagnostics
+/project-layout-debug.txt
+/test-results-layout-debug/
