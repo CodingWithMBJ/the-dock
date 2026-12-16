@@ -46,6 +46,7 @@ test.describe("Desktop gallery", () => {
     await expect(expand(page)).toBeVisible();
   });
   test("GALLERY-003: circular navigation", async ({ page }) => {
+    await choose(page, "MAJ General Maintenance");
     await expect(image(page)).toHaveAttribute("alt", "Home");
     await previous(page).click();
     await expect(image(page)).toHaveAttribute("alt", "Contact");
@@ -55,12 +56,14 @@ test.describe("Desktop gallery", () => {
     await expect(image(page)).toHaveAttribute("alt", "Services");
   });
   test("GALLERY-004: thumbnail selection", async ({ page }) => {
+    await choose(page, "MAJ General Maintenance");
     const thumbnail = gallery(page).getByRole("button", { name: "View screenshot 3: Contact" });
     await thumbnail.click();
     await expect(thumbnail).toHaveAttribute("aria-pressed", "true");
     await expect(image(page)).toHaveAttribute("alt", "Contact");
   });
   test("GALLERY-005: switching projects resets selection", async ({ page }) => {
+    await choose(page, "MAJ General Maintenance");
     await next(page).click();
     await expect(image(page)).toHaveAttribute("alt", "Services");
     await choose(page, "The Dock");
@@ -74,6 +77,7 @@ test.describe("Desktop gallery", () => {
     await expect(expand(page)).toHaveCount(0);
   });
   test("GALLERY-007: enlarged image opens and restores focus", async ({ page }) => {
+    await choose(page, "MAJ General Maintenance");
     await expand(page).click();
     await expect(viewer(page)).toBeVisible();
     await expect(viewer(page).getByRole("img", { name: "Home" })).toBeVisible();
