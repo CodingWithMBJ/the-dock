@@ -1,11 +1,23 @@
 .ambient-environment {
+  --light-x: var(--ambient-x);
+  --light-y: var(--ambient-y);
+  --light-radius-x: clamp(240px, 28vw, 420px);
+  --light-radius-y: 150px;
   background: radial-gradient(
-    ellipse at var(--ambient-x) var(--ambient-y),
-    var(--color-glow),
-    transparent 24%
+    ellipse var(--light-radius-x) var(--light-radius-y)
+      at var(--light-x) var(--light-y),
+    var(--ambient-glow, var(--color-glow)) 0%,
+    transparent 100%
   );
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
+}
+
+@media (max-width: 1024px), (pointer: coarse) {
+  .ambient-environment {
+    --light-radius-x: clamp(180px, 60vw, 320px);
+    --light-radius-y: 100px;
+  }
 }

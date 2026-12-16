@@ -31,8 +31,10 @@
   padding: var(--space-xl);
 
   background-color: var(--bg-surface);
+  background-image: var(--surface-satin);
+  box-shadow: var(--elevation-medium);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   border-radius: var(--radius-2xl);
 }
 
@@ -54,7 +56,8 @@
   background-color: var(--bg-primary);
   color: var(--color-accent);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
+  box-shadow: var(--elevation-low);
   border-radius: var(--radius-xl);
 
   font-family: var(--font-heading);
@@ -134,7 +137,8 @@
   background-color: var(--bg-primary);
   color: var(--color-accent);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
+  box-shadow: var(--elevation-low);
   border-radius: var(--radius-sm);
 
   text-decoration: none;
@@ -162,8 +166,10 @@
   padding: var(--space-lg);
 
   background-color: var(--bg-surface);
+  background-image: var(--surface-satin);
+  box-shadow: var(--elevation-medium);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   border-radius: var(--radius-2xl);
 }
 
@@ -218,7 +224,7 @@
 }
 
 .profile-tab[aria-pressed="true"] {
-  background-color: var(--bg-surface);
+  background-color: var(--bg-interactive);
   color: var(--color-accent);
 
   border-color: var(--border);
@@ -236,9 +242,10 @@
 
   min-width: 0;
 
-  background-color: var(--bg-primary);
+  background-color: var(--bg-elevated);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
+  box-shadow: var(--elevation-low);
   border-radius: var(--radius-lg);
 
   animation: profile-details-enter var(--duration-settle) var(--ease-enter) both;
@@ -263,7 +270,8 @@
   background-color: var(--bg-surface);
   color: var(--color-accent);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
+  box-shadow: var(--elevation-low);
   border-radius: var(--radius-md);
 }
 
@@ -356,7 +364,8 @@
   background-color: var(--bg-surface);
   color: var(--color-accent);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
+  box-shadow: var(--elevation-low);
   border-radius: var(--radius-sm);
 
   font-size: var(--text-xs);

@@ -1,40 +1,83 @@
 :root {
-  /* COLOR THEME */
-  --bg-primary: #101216;
-  --bg-surface: #1c2027;
-  --border: #363d48;
-  --text-primary: #edf0f5;
-  --text-secondary: #9ca6b6;
-  --color-accent: #a8bcd8;
-  --color-glow: rgba(168, 188, 216, 0.25);
+  --elevation-low: 0 0 0 1px rgb(255 255 255 / 4%), 0 2px 6px rgb(0 0 0 / 24%);
+  --elevation-medium: 0 0 0 1px rgb(255 255 255 / 5%), 0 8px 24px rgb(0 0 0 / 36%), var(--shadow-inset);
+  --elevation-high: 0 0 0 1px rgb(255 255 255 / 5%), 0 12px 32px rgb(0 0 0 / 40%), var(--shadow-inset);
 
-  /* FONTS */
+  --obsidian-0: #ffffff;
+  --obsidian-50: #f9fafc;
+  --obsidian-100: #edf0f5;
+  --obsidian-200: #d3d9e3;
+  --obsidian-300: #bec6d3;
+  --obsidian-400: #a6afbf;
+  --obsidian-500: #788497;
+  --obsidian-600: #4b5568;
+  --obsidian-700: #353d4b;
+  --obsidian-800: #292f3a;
+  --obsidian-850: #202631;
+  --obsidian-900: #141820;
+  --obsidian-925: #0b0d12;
+  --obsidian-950: #080b12;
+  --obsidian-975: #030406;
+  --obsidian-1000: #000000;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-ink: #080808;
+  color-scheme: dark;
+  --bg-primary: var(--obsidian-975);
+  --bg-surface: var(--obsidian-925);
+  --bg-elevated: var(--obsidian-900);
+  --bg-interactive: var(--obsidian-850);
+  --border: var(--obsidian-800);
+  --border-hover: var(--obsidian-700);
+  --border-active: var(--obsidian-400);
+  --text-primary: var(--color-white);
+  --text-secondary: var(--obsidian-400);
+  --text-muted: var(--obsidian-500);
+  --text-inverse: var(--color-ink);
+  --color-accent: var(--color-white);
+  --color-accent-hover: var(--obsidian-100);
+  --color-accent-active: var(--obsidian-200);
+  --color-on-accent: var(--color-ink);
+  --color-focus: var(--color-white);
+  --glow-strength: 12%;
+  --edge-strength: 35%;
+  --color-glow: color-mix(in srgb, var(--color-accent) var(--glow-strength), transparent);
+  --color-edge: color-mix(in srgb, var(--color-white) var(--edge-strength), transparent);
+  --ambient-color: #ffffff;
+  --ambient-strength: 12%;
+  --ambient-glow: color-mix(in srgb, var(--ambient-color) var(--ambient-strength), transparent);
+  --surface-satin: linear-gradient(145deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+  --surface-edge: linear-gradient(90deg, transparent 0%, var(--color-edge) 50%, transparent 100%);
+  --shadow-sm: 0 2px 8px rgb(0 0 0 / .2);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / .3);
+  --shadow-lg: 0 16px 48px rgb(0 0 0 / .4);
+  --shadow-inset: inset 0 1px 0 rgb(255 255 255 / .06);
+  --modal-backdrop: rgb(0 0 0 / 55%);
+  --modal-shadow: 0 20px 80px rgb(0 0 0 / 25%);
+  --color-availability: #65a98a;
+  --availability-shadow: 0 0 10px rgb(101 169 138 / 35%);
+  --color-success: #8bd5af;
+  --color-success-surface: rgb(101 169 138 / 8%);
+  --color-error: #f2a0a0;
+  --color-error-surface: rgb(220 90 90 / 8%);
   --font-heading: "McLaren", sans-serif;
   --font-body: "Geist", sans-serif;
   --font-mono: "Geist Mono", monospace;
-
-  /* SPACING */
-
-  --space-2xs: 0.25rem;
-  --space-xs: 0.5rem;
-  --space-sm: 0.75rem;
+  --space-2xs: .25rem;
+  --space-xs: .5rem;
+  --space-sm: .75rem;
   --space-md: 1rem;
   --space-lg: 1.5rem;
   --space-xl: 2rem;
   --space-2xl: 3rem;
   --space-3xl: 4rem;
-
-  /* FONT SIZE */
-
-  --text-xs: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
-  --text-sm: clamp(0.875rem, 0.8rem + 0.3vw, 1rem);
-  --text-md: clamp(1rem, 0.9rem + 0.4vw, 1.125rem);
-  --text-lg: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-xs: clamp(.75rem, .7rem + .2vw, .875rem);
+  --text-sm: clamp(.875rem, .8rem + .3vw, 1rem);
+  --text-md: clamp(1rem, .9rem + .4vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + .5vw, 1.375rem);
   --text-xl: clamp(1.5rem, 1.2rem + 1vw, 2rem);
   --text-2xl: clamp(2rem, 1.5rem + 2vw, 3rem);
   --text-3xl: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
-
-  /* RADIUS  */
   --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -42,8 +85,6 @@
   --radius-xl: 20px;
   --radius-2xl: 24px;
   --radius-full: 9999px;
-
-  /* DURATION FOR ANIMATION */
   --duration-feedback: 120ms;
   --duration-settle: 180ms;
   --duration-theme: 300ms;
@@ -53,21 +94,47 @@
   --duration-section-enter: 450ms;
   --duration-flip: 600ms;
   --duration-float: 6s;
-
-  /* TIMING FOR ANIMATION */
   --ease-enter: ease-out;
   --ease-exit: ease-in;
   --ease-move: ease-in-out;
 }
 
 [data-theme="light"] {
-  --bg-primary: #eef0f3;
-  --bg-surface: #fafbfc;
-  --border: #cbd1da;
-  --text-primary: #202631;
-  --text-secondary: #606b7b;
-  --color-accent: #536e94;
-  --color-glow: rgba(83, 110, 148, 0.25);
+  --elevation-low: 0 2px 6px rgb(0 0 0 / 4%), 0 4px 12px rgb(0 0 0 / 4%);
+  --elevation-medium: 0 4px 8px rgb(0 0 0 / 3%), 0 12px 28px rgb(0 0 0 / 8%);
+  --elevation-high: 0 4px 10px rgb(0 0 0 / 4%), 0 16px 32px rgb(0 0 0 / 12%);
+
+  color-scheme: light;
+  --color-success: #276749;
+  --color-error: #a12626;
+  --edge-strength: 12%;
+  --bg-primary: #f4f5f7;
+  --bg-surface: #fafafa;
+  --bg-elevated: #ffffff;
+  --bg-interactive: #f0f1f3;
+  --border: #e1e4e8;
+  --border-hover: var(--obsidian-300);
+  --border-active: var(--obsidian-600);
+  --text-primary: var(--obsidian-950);
+  --text-secondary: var(--obsidian-600);
+  --text-muted: var(--obsidian-600);
+  --text-inverse: var(--color-white);
+  --color-accent: var(--color-ink);
+  --color-accent-hover: var(--obsidian-900);
+  --color-accent-active: var(--obsidian-800);
+  --color-on-accent: var(--color-white);
+  --color-focus: var(--color-ink);
+  --color-glow: color-mix(in srgb, var(--color-accent) var(--glow-strength), transparent);
+  --color-edge: color-mix(in srgb, var(--color-ink) var(--edge-strength), transparent);
+  --ambient-color: #f472b6;
+  --ambient-strength: 15%;
+  --ambient-glow: color-mix(in srgb, var(--ambient-color) var(--ambient-strength), transparent);
+  --surface-satin: linear-gradient(145deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+  --surface-edge: linear-gradient(90deg, transparent 0%, var(--color-edge) 50%, transparent 100%);
+  --shadow-sm: 0 2px 8px rgb(8 11 18 / .04);
+  --shadow-md: 0 8px 24px rgb(8 11 18 / .08);
+  --shadow-lg: 0 16px 48px rgb(8 11 18 / .12);
+  --shadow-inset: inset 0 1px 0 rgb(255 255 255 / .8);
 }
 
 @media (prefers-reduced-motion: reduce) {

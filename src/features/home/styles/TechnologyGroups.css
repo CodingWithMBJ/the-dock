@@ -16,7 +16,8 @@
 .technology-categories button {
   background: var(--bg-primary);
   color: var(--text-secondary);
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
+  box-shadow: var(--elevation-low);
   border-radius: var(--radius-sm);
   padding: var(--space-xs) var(--space-sm);
   min-height: 44px;
@@ -28,7 +29,7 @@
 .technology-categories button[aria-pressed="true"] {
   color: var(--text-primary);
   border-color: var(--color-accent);
-  background: var(--color-glow);
+  background: var(--bg-interactive);
 }
 
 .technology-categories button:focus-visible {

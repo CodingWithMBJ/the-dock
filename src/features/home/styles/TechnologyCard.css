@@ -3,8 +3,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: var(--bg-primary);
-  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  border: 1px solid transparent;
+  box-shadow: var(--elevation-low);
   border-radius: var(--radius-md);
   color: var(--color-accent);
   padding: var(--space-md);
@@ -19,7 +20,7 @@
 .technology-card:hover {
   border: 1px solid var(--text-primary);
   color: var(--text-primary);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-interactive);
   cursor: pointer;
 }
 .technology-card:focus-visible {
@@ -29,9 +30,9 @@
 
 .technology-card[aria-pressed="true"] {
   border-color: var(--color-accent);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-interactive);
   color: var(--text-primary);
-  box-shadow: 0 0 16px var(--color-glow);
+  box-shadow: var(--elevation-low), 0 0 16px var(--color-glow);
 }
 
 .technology-card:disabled {
