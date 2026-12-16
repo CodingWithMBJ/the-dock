@@ -1,5 +1,11 @@
 export type ProjectStatus = "completed" | "in-development" | "planned";
 
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface ProjectCaseStudy {
   objective: string;
   architecture: string;
@@ -17,6 +23,7 @@ export interface Project {
   description: string;
   technologies: string[];
   image?: string;
+  screenshots?: ProjectScreenshot[];
   repositoryUrl?: string;
   liveUrl?: string;
   caseStudy: ProjectCaseStudy;
