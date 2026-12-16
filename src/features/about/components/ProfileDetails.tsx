@@ -1,3 +1,4 @@
+import EducationCredentials from "./EducationCredentials";
 import {
   BriefcaseBusiness,
   Code2,
@@ -40,6 +41,7 @@ const ProfileDetails = ({ activeTab }: ProfileDetailsProps) => {
 
       <p className="profile-description">{content.description}</p>
 
+      {activeTab === "education" ? <EducationCredentials /> : (
       <div className="profile-highlights">
         <h3>Highlights</h3>
 
@@ -53,6 +55,8 @@ const ProfileDetails = ({ activeTab }: ProfileDetailsProps) => {
           ))}
         </ul>
       </div>
+
+      )}
 
       <div className="profile-skills">
         <h3>Skills & Focus Areas</h3>
