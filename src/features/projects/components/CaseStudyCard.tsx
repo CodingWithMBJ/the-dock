@@ -19,9 +19,10 @@ interface CaseStudyCardProps {
   project: Project;
   isFlipped: boolean;
   onFlip: () => void;
+  compact?: boolean;
 }
 
-const CaseStudyCard = ({ project, isFlipped, onFlip }: CaseStudyCardProps) => {
+const CaseStudyCard = ({ project, isFlipped, onFlip, compact = false }: CaseStudyCardProps) => {
   const cardId = useId();
 
   const caseStudySections = [
@@ -58,7 +59,7 @@ const CaseStudyCard = ({ project, isFlipped, onFlip }: CaseStudyCardProps) => {
   ];
 
   return (
-    <div className="case-study-workspace">
+    <div className="case-study-workspace" data-compact={compact}>
       <div className="case-study-scene">
         <div id={cardId} className="case-study-card" data-flipped={isFlipped}>
           <div

@@ -804,3 +804,11 @@
     animation: none;
   }
 }
+
+@media (max-width: 1024px), (pointer: coarse) {
+  .blog-workspace { max-width: none; }
+  .blog-workspace-content, .blog-article-items { max-height: none; overflow: visible; }
+  .blog-workspace-content[inert] { display: none; }
+  .blog-coming-soon-overlay { position: relative; overflow: visible; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .blog-workspace:has(.blog-coming-soon-overlay) { background: transparent; box-shadow: none; border: 0; }
+}

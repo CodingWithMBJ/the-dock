@@ -446,8 +446,10 @@
   .contact-workspace {
     grid-template-columns: minmax(0, 1fr);
 
-    width: min(100%, 760px);
-    max-height: calc(100dvh - 150px);
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    overscroll-behavior: auto;
 
     gap: var(--space-md);
   }

@@ -21,3 +21,7 @@
     --light-radius-y: 100px;
   }
 }
+
+@media (max-width: 1024px), (pointer: coarse) {
+  .wrapper[data-opening-phase="complete"] .ambient-environment { position: fixed; }
+}
