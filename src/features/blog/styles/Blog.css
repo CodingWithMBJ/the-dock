@@ -14,9 +14,9 @@
 
   background-color: var(--bg-surface);
   background-image: var(--surface-satin);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--elevation-medium);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   border-radius: var(--radius-xl);
 
   overflow: hidden;
@@ -177,7 +177,8 @@
 
   background-color: var(--bg-primary);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
+  box-shadow: var(--elevation-low);
   border-radius: var(--radius-full);
 
   color: var(--text-secondary);
@@ -213,7 +214,8 @@
 
   background-color: var(--bg-elevated);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
+  box-shadow: var(--elevation-low);
   border-radius: var(--radius-md);
 
   color: var(--text-primary);
@@ -236,7 +238,7 @@
 }
 
 .blog-article-card.active {
-  box-shadow: inset 3px 0 0 var(--color-accent);
+  box-shadow: var(--elevation-low), inset 3px 0 0 var(--color-accent);
 }
 
 .blog-article-meta {
@@ -321,7 +323,8 @@
 
   background-color: var(--bg-primary);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
+  box-shadow: var(--elevation-low);
   border-radius: var(--radius-lg);
 
   overflow-y: auto;
@@ -391,7 +394,8 @@
 
   background-color: var(--bg-surface);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
+  box-shadow: var(--elevation-low);
   border-radius: var(--radius-xs);
 
   color: var(--color-accent);
@@ -480,7 +484,8 @@
 
   background-color: var(--bg-surface);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
+  box-shadow: var(--elevation-low);
   border-radius: var(--radius-md);
 
   overflow: hidden;
@@ -590,10 +595,10 @@
   background-color: var(--bg-surface);
   background-image: var(--surface-satin);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   border-radius: var(--radius-xl);
 
-  box-shadow: 0 0 48px var(--color-glow);
+  box-shadow: var(--elevation-high), 0 0 48px var(--color-glow);
 
   text-align: center;
 
