@@ -41,6 +41,10 @@ const ProjectModal = ({ projects, project, onSelect, onClose }: ProjectModalProp
     <dialog ref={ref} className="project-modal" aria-labelledby={titleId}
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onTouchStart={(event) => {
+        if (event.target instanceof Element && event.target.closest("[data-project-gallery]")) {
+          start.current = null;
+          return;
+        }
         const touch = event.touches[0];
         start.current = event.touches.length === 1 && touch ? { x: touch.clientX, y: touch.clientY } : null;
       }}

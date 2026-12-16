@@ -6,6 +6,8 @@ import {
   ExternalLink,
 } from "lucide-react";
 
+import ProjectGallery from "./ProjectGallery";
+
 import { SiGithub } from "react-icons/si";
 
 import { projectStatusLabels } from "../data/projects";
@@ -28,22 +30,12 @@ const ProjectPreview = ({ project }: ProjectPreviewProps) => {
 
   return (
     <div className="project-preview">
-      <div className="project-preview-visual">
-        {project.image ? (
-          <img
-            src={project.image}
-            alt={`${project.name} application preview`}
-          />
-        ) : (
-          <div className="project-preview-placeholder">
-            <Icon size={64} aria-hidden="true" />
-
-            <span>{project.name}</span>
-
-            <p>Project preview</p>
-          </div>
-        )}
-      </div>
+      <ProjectGallery
+        key={project.id}
+        projectName={project.name}
+        screenshots={project.screenshots ?? (project.image ? [{ src: project.image, alt: `${project.name} application preview` }] : [])}
+        fallback={<div className="project-preview-placeholder"><Icon size={64} aria-hidden="true" /><span>{project.name}</span><p>Project preview</p></div>}
+      />
 
       <header className="project-preview-header">
         <div>
