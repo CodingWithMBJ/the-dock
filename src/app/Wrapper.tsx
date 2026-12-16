@@ -14,7 +14,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import { navigationItems } from "../features/dock/data/navigation";
 
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
 
 import {
   lifecycleReducer,
@@ -73,6 +73,10 @@ const Wrapper = () => {
   );
 
   const renderedPath = renderedItem?.path ?? "/";
+
+  useLayoutEffect(() => {
+    if (isCompactLayout) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [renderedPath, isCompactLayout, isOpening]);
 
   const isIdle = lifecycle.phase === "idle";
 

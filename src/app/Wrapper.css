@@ -22,3 +22,17 @@
     --ambient-y: 90%;
   }
 }
+
+@media (max-width: 1024px), (pointer: coarse) {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  .wrapper { overflow-x: clip; overflow-y: visible; }
+  .wrapper > main:not(:empty) {
+    width: 100%;
+    padding: var(--space-lg) 24px calc(44px + 2 * var(--space-md) + 2px + 2 * var(--space-lg) + env(safe-area-inset-bottom, 0px));
+  }
+  .wrapper > main:not(:empty):not(:has(.home-workspace)):not(:has(.blog-coming-soon-overlay)) { align-self: flex-start; }
+}
+@media (max-width: 480px) {
+  .wrapper > main:not(:empty) { padding-inline: 16px; }
+}

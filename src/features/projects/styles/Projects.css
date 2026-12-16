@@ -1,10 +1,10 @@
 .projects-workspace {
   display: grid;
   grid-template-columns:
-    minmax(0, 1fr)
-    minmax(0, 2fr);
+    minmax(0, 2fr)
+    minmax(0, 1fr);
 
-  align-items: start;
+  align-items: stretch;
 
   gap: var(--space-lg);
 
@@ -108,7 +108,9 @@
 
   border-color: var(--color-accent);
 
-  box-shadow: var(--elevation-low), 0 0 18px var(--color-glow);
+  box-shadow:
+    var(--elevation-low),
+    0 0 18px var(--color-glow);
 }
 
 .project-option-icon {
@@ -237,7 +239,7 @@
 }
 
 .case-study-card[data-flipped="true"] {
-  transform: rotateY(180deg);
+  transform: rotateX(180deg);
 }
 
 /* Shared card faces */
@@ -267,11 +269,11 @@
 }
 
 .case-study-front {
-  transform: rotateY(0deg);
+  transform: rotateX(0deg);
 }
 
 .case-study-back {
-  transform: rotateY(180deg);
+  transform: rotateX(180deg);
 
   padding: var(--space-lg);
 }
@@ -620,5 +622,115 @@
   .project-option,
   .case-study-toggle {
     transition: none;
+  }
+}
+
+@media (min-width: 1025px) and (pointer: fine) {
+  .projects-workspace > .project-selector {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .projects-workspace > .case-study-workspace {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .case-study-scene {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: clip;
+  }
+
+  .case-study-card {
+    flex: 1;
+  }
+
+  .case-study-face {
+    height: auto;
+    overflow: visible;
+  }
+
+  .projects-workspace {
+    overflow-anchor: none;
+  }
+}
+
+@media (max-width: 1024px), (pointer: coarse) {
+  .projects-workspace {
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    overscroll-behavior: auto;
+  }
+  .project-selector {
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+  }
+  .project-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-option-arrow {
+    display: block;
+  }
+  .project-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(calc(100% - 32px), 760px);
+    max-height: 90dvh;
+    padding: var(--space-md);
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 0;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--elevation-high);
+    overflow: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+    touch-action: pan-y pinch-zoom;
+  }
+  .project-modal::-webkit-scrollbar {
+    display: none;
+  }
+  .project-modal::backdrop {
+    background: #0008;
+    backdrop-filter: blur(6px);
+  }
+  .project-modal-header,
+  .project-modal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+  }
+  .project-modal button {
+    min-height: 44px;
+  }
+  .project-modal-header button,
+  .project-modal-nav button {
+    padding: var(--space-sm);
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .case-study-workspace[data-compact="true"] .case-study-card {
+    display: block;
+    transform: none;
+    transition: none;
+  }
+  .case-study-workspace[data-compact="true"] .case-study-face {
+    height: auto;
+    overflow: visible;
+    transform: none;
+  }
+  .case-study-workspace[data-compact="true"] .case-study-face[inert] {
+    display: none;
   }
 }

@@ -91,7 +91,7 @@
 }
 
 .home-workspace[data-layout="compact"] > .intro-card {
-  width: min(100%, 600px);
+  width: 100%;
 
   margin-left: 0;
 
