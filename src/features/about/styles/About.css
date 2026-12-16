@@ -31,6 +31,8 @@
   padding: var(--space-xl);
 
   background-color: var(--bg-surface);
+  background-image: var(--surface-satin);
+  box-shadow: var(--shadow-sm);
 
   border: 1px solid var(--border);
   border-radius: var(--radius-2xl);
@@ -162,6 +164,8 @@
   padding: var(--space-lg);
 
   background-color: var(--bg-surface);
+  background-image: var(--surface-satin);
+  box-shadow: var(--shadow-sm);
 
   border: 1px solid var(--border);
   border-radius: var(--radius-2xl);
@@ -218,7 +222,7 @@
 }
 
 .profile-tab[aria-pressed="true"] {
-  background-color: var(--bg-surface);
+  background-color: var(--bg-interactive);
   color: var(--color-accent);
 
   border-color: var(--border);
@@ -236,7 +240,7 @@
 
   min-width: 0;
 
-  background-color: var(--bg-primary);
+  background-color: var(--bg-elevated);
 
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);

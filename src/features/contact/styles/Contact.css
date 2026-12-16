@@ -35,6 +35,8 @@
   padding: var(--space-xl);
 
   background-color: var(--bg-surface);
+  background-image: var(--surface-satin);
+  box-shadow: var(--shadow-sm);
 
   border: 1px solid var(--border);
   border-radius: var(--radius-2xl);
@@ -92,11 +94,11 @@
   width: 9px;
   height: 9px;
 
-  background-color: #65a98a;
+  background-color: var(--color-availability);
 
   border-radius: var(--radius-full);
 
-  box-shadow: 0 0 10px rgba(101, 169, 138, 0.35);
+  box-shadow: var(--availability-shadow);
 }
 
 /* Professional links */
@@ -118,7 +120,7 @@
   gap: var(--space-md);
   padding: var(--space-md);
 
-  background-color: var(--bg-primary);
+  background-color: var(--bg-elevated);
   color: var(--text-primary);
 
   border: 1px solid var(--border);
@@ -337,7 +339,7 @@
   padding: var(--space-md);
 
   background-color: var(--color-accent);
-  color: var(--bg-primary);
+  color: var(--color-on-accent);
 
   border: 1px solid transparent;
   border-radius: var(--radius-md);
@@ -403,23 +405,15 @@
 }
 
 .contact-feedback-success {
-  color: #8bd5af;
+  color: var(--color-success);
 
-  background-color: rgba(101, 169, 138, 0.08);
+  background-color: var(--color-success-surface);
 }
 
 .contact-feedback-error {
-  color: #f2a0a0;
+  color: var(--color-error);
 
-  background-color: rgba(220, 90, 90, 0.08);
-}
-
-[data-theme="light"] .contact-feedback-success {
-  color: #276749;
-}
-
-[data-theme="light"] .contact-feedback-error {
-  color: #a12626;
+  background-color: var(--color-error-surface);
 }
 
 .contact-feedback-success svg,

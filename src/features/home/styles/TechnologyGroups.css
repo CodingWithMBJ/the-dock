@@ -28,7 +28,7 @@
 .technology-categories button[aria-pressed="true"] {
   color: var(--text-primary);
   border-color: var(--color-accent);
-  background: var(--color-glow);
+  background: var(--bg-interactive);
 }
 
 .technology-categories button:focus-visible {

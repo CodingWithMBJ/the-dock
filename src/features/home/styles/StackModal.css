@@ -11,6 +11,7 @@
   padding: 0;
 
   background-color: var(--bg-surface);
+  background-image: var(--surface-satin);
   color: var(--text-primary);
 
   border: 1px solid var(--border);
@@ -19,7 +20,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 
-  box-shadow: 0 20px 80px rgb(0 0 0 / 25%);
+  box-shadow: var(--modal-shadow);
 }
 
 .stack-modal[open] {
@@ -28,7 +29,7 @@
 }
 
 .stack-modal::backdrop {
-  background-color: rgb(0 0 0 / 55%);
+  background-color: var(--modal-backdrop);
   backdrop-filter: blur(6px);
 }
 

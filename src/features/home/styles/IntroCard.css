@@ -3,6 +3,8 @@
   flex-direction: column;
   align-items: stretch;
   background-color: var(--bg-surface);
+  background-image: var(--surface-satin);
+  box-shadow: var(--shadow-sm);
   border: 1px solid var(--border);
   border-radius: var(--radius-2xl);
   gap: var(--space-lg);
@@ -96,7 +98,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--bg-surface);
+  background-color: var(--bg-elevated);
   color: var(--color-accent);
   border: 1px solid var(--border);
   padding: var(--space-xs);
@@ -122,13 +124,13 @@
 
 .intro-card button:hover {
   border-color: var(--color-accent);
-  background-color: var(--bg-primary);
+  background-color: var(--bg-interactive);
   cursor: pointer;
 }
 
 .intro-card button[aria-pressed="true"] {
   border-color: var(--color-accent);
-  background-color: var(--bg-primary);
+  background-color: var(--bg-interactive);
   color: var(--text-primary);
 }
 
