@@ -11,7 +11,8 @@ export type OpeningPhase =
   | "retracting"
   | "theme-returning"
   | "theme-hiding"
-  | "brand-restoring";
+  | "brand-restoring"
+  | "navigation-revealing";
 
 export interface OpeningExperienceProps {
   phase: OpeningPhase;
