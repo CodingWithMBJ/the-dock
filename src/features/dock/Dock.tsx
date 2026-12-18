@@ -197,8 +197,12 @@ const Dock = ({
           dock.releasePointerCapture(pointer);
         }
         const rect = dock.getBoundingClientRect();
-        const x = currentOffset.current.x + Math.max(-rect.left, Math.min(0, window.innerWidth - rect.right));
-        const y = currentOffset.current.y + Math.max(-rect.top, Math.min(0, window.innerHeight - rect.bottom));
+        const x =
+          currentOffset.current.x +
+          Math.max(-rect.left, Math.min(0, window.innerWidth - rect.right));
+        const y =
+          currentOffset.current.y +
+          Math.max(-rect.top, Math.min(0, window.innerHeight - rect.bottom));
         currentOffset.current = { x, y };
         dragOffset.current = { x, y };
         dock.style.transform = `translate(${x}px, ${y}px)`;
@@ -447,7 +451,21 @@ const Dock = ({
               }
             }}
           >
-            <nav aria-label="Main navigation">
+            <nav
+              aria-label="Main navigation"
+              onAnimationEnd={(event) => {
+                if (event.target !== event.currentTarget) {
+                  return;
+                }
+
+                if (
+                  openingPhase === "navigation-revealing" &&
+                  event.animationName === "dock-navigation-reveal"
+                ) {
+                  onOpeningPhaseComplete();
+                }
+              }}
+            >
               {navigationItems.map((item) => (
                 <button
                   key={item.id}
